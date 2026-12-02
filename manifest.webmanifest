@@ -1,0 +1,10 @@
+{
+  "name": "Lingo prototype",
+  "short_name": "Lingo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F4F7",
+  "theme_color": "#2A52C4",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
