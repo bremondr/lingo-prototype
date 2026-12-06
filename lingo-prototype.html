@@ -234,7 +234,7 @@ svg.graph.focus path.edge.hl{opacity:1;stroke:var(--accent);stroke-width:2.5}
 <header class="top"><div class="top-in" id="topbar"></div></header>
 <main id="view"></main>
 <button class="fab" data-act="note" aria-label="Add a note about this screen">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Note</button>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="fab-l">Note</span></button>
 <nav class="tabs" aria-label="Main"><div class="in" id="tabs"></div></nav>
 <div id="session" hidden></div>
 <div id="sheet-back" hidden data-act="close-sheet"></div>
@@ -894,7 +894,7 @@ function planPath(c){
 const $=s=>document.querySelector(s);
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let toastT; function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600);}
+let toastT; function toast(msg){const t=$('#toast');t.textContent=tr(msg);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600);}
 const ICON={
  learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7M8 11h5"/></svg>',
  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.6 16M16.7 7.2 13.4 16M7.5 6h9"/></svg>',
@@ -905,6 +905,232 @@ const ICON={
  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg>',
  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'};
+
+/* ============================== INTERFACE LANGUAGE ==============================
+   The interface follows the course's base language: Finnish (from Czech) gets a Czech interface,
+   German and French (from English) keep English. The templates stay in English; tr() translates
+   each visible text and label on the way into the page. The real app uses proper i18n files. */
+const UI=()=>C().base==='cs'?'cs':'en';
+const LOC=()=>UI()==='cs'?'cs-CZ':undefined;
+const LN={Finnish:{nom:'finština',acc:'finštinu',gen:'finštiny',adv:'finsky',adj:'finsk'},German:{nom:'němčina',acc:'němčinu',gen:'němčiny',adv:'německy',adj:'německ'},
+  French:{nom:'francouzština',acc:'francouzštinu',gen:'francouzštiny',adv:'francouzsky',adj:'francouzsk'},Czech:{nom:'čeština',acc:'češtinu',gen:'češtiny',adv:'česky',adj:'česk'},
+  English:{nom:'angličtina',acc:'angličtinu',gen:'angličtiny',adv:'anglicky',adj:'anglick'}};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+const trList=s=>s.split(/, (?![^(]*\))/).map(tr).join(', ');
+const UI_CS={
+ /* chrome */
+ 'Learn':'Učení','Map':'Mapa','Stats':'Statistiky','Situations':'Situace','More':'Více','prototype':'prototyp','Course':'Kurz','Main':'Hlavní navigace',
+ 'Note':'Poznámka','Add a note about this screen':'Přidat poznámku k této obrazovce','Exercise':'Cvičení',
+ 'Finnish':'Finština','German':'Němčina','French':'Francouzština',
+ /* learn */
+ 'Example progress.':'Ukázkový pokrok.','About six weeks of practice is simulated so the map and stats have something to show.':'Je nasimulováno asi šest týdnů procvičování, aby mapa a statistiky měly co ukázat.',
+ 'Start fresh':'Začít od nuly','Today':'Dnes','today':'dnes','daily goal':'denní cíl','Streak':'Série','day':'dne','days':'dní','reviews due':'k opakování',
+ 'What do you want to do now? Pick one, or do both.':'Co chceš teď dělat? Vyber jedno, nebo obojí.','New lesson':'Nová lekce',
+ 'You have started every unit. Practise units or review below.':'Všechny oddíly máš rozjeté. Procvičuj oddíly nebo opakuj níže.','No new lessons':'Žádné nové lekce',
+ 'Repetition':'Opakování','Nothing learned yet. Start with a new lesson.':'Zatím nic naučeného. Začni novou lekcí.','Review':'Opakovat','Word cards':'Kartičky slov',
+ 'Word flashcards only, no typing':'Jen kartičky se slovy, bez psaní','Ordered for':'Seřazeno pro','No situations chosen, so units follow the default order.':'Žádné situace nejsou vybrané, oddíly jdou ve výchozím pořadí.',
+ 'Change':'Změnit','For your situations':'Pro tvé situace','Everything else':'Všechno ostatní','All units':'Všechny oddíly','Your own situations':'Vlastní situace',
+ ': no lessons yet. In the real app I write them for you now, and your on-prem model can generate more later.':': zatím bez lekcí. Ve skutečné aplikaci je pro tebe napíšu hned a tvůj lokální model může později vytvořit další.',
+ 'Once these units are done, you play the customer and the AI model plays the staff. It reacts to what you say and gives feedback at the end.':'Až tyhle oddíly dokončíš, budeš hrát zákazníka a AI model obsluhu. Reaguje na to, co řekneš, a na konci dá zpětnou vazbu.',
+ 'Now, without the model: a scripted run-through of a whole visit.':'Teď, bez modelu: celá návštěva podle scénáře.','Start conversation':'Začít konverzaci',
+ 'CEFR level':'Úroveň SERR',"What's in this unit":'Co je v tomto oddílu','All checked':'Vše zkontrolováno','Quick check':'Rychlá kontrola','Refresh lesson':'Opakovací lekce',
+ 'Continue lesson':'Pokračovat v lekci','Start lesson':'Začít lekci','Test out':'Přeskočit testem','Practise unit':'Procvičit oddíl','Practise the visit':'Nacvičit návštěvu','Grammar note':'Gramatika',
+ /* map */
+ 'View':'Zobrazení','Graph':'Graf','Level grid':'Mřížka úrovní','Words':'Slova','Solid':'Pevné','Learning':'Učím se','Fading':'Slábne','Not started':'Nezačato','No content yet':'Zatím bez obsahu',
+ 'Highlight what my situations need':'Zvýraznit, co potřebují moje situace','Show the map as it was':'Ukázat mapu, jak vypadala','Topic graph':'Graf témat',
+ 'Present tense':'Přítomný čas','Past tense':'Minulý čas','An arrow means “builds on”.':'Šipka znamená „navazuje na“.',
+ 'The topic on the right needs the one on the left, so learn the left one first. Point at or tab to a topic to see only its arrows; tap it for details and practice.':'Téma vpravo potřebuje téma vlevo, takže se nejdřív nauč to vlevo. Najeď na téma (nebo na ně přejdi tabulátorem) a uvidíš jen jeho šipky; klepnutím otevřeš detail a procvičování.',
+ 'Type a word in either language':'Napiš slovo v kterémkoli jazyce','Sort':'Řazení','Weakest first':'Nejslabší napřed','All':'Vše','Filter by status':'Filtr podle stavu','No words match.':'Žádné slovo neodpovídá.',
+ "Every word from the course's sentences, grouped by base form. A word's colour comes from how well you know the sentences it appears in. Tap one to see its sentences and practise them.":'Všechna slova z vět kurzu, seskupená podle základního tvaru. Barva slova vychází z toho, jak dobře znáš věty, ve kterých se objevuje. Klepnutím na slovo uvidíš jeho věty a můžeš je procvičit.',
+ 'Close':'Zavřít','Listen':'Poslechnout','Forms in your sentences:':'Tvary ve tvých větách:','Practise these sentences':'Procvičit tyto věty',
+ /* areas, situations, topics, units */
+ 'Social':'Společenské','Travel & everyday':'Cestování a běžný den','Work':'Práce','Media':'Média','Verbs':'Slovesa','Nouns & cases':'Podstatná jména a pády','Sentence building':'Stavba věty',
+ 'Travel & daily errands':'Cestování a běžné pochůzky','Work / academic':'Práce / akademická sféra','Social & family':'Společnost a rodina','Media & reading':'Média a čtení',
+ 'Café & restaurant':'Kavárna a restaurace','Shopping':'Nakupování','Transport':'Doprava','Asking the way':'Ptaní se na cestu','Accommodation':'Ubytování','Meetings':'Porady','Email':'E-maily',
+ 'Colleagues & small talk at work':'Kolegové a povídání v práci','Presentations & conferences':'Prezentace a konference','Introductions & small talk':'Seznamování a povídání',
+ 'Family & home':'Rodina a domov','Hobbies & weekends':'Koníčky a víkendy','News':'Zprávy','Series & films':'Seriály a filmy',
+ 'Small talk at a conference in Helsinki':'Povídání na konferenci v Helsinkách',
+ 'Greetings & introductions':'Pozdravy a seznamování','Family & free time':'Rodina a volný čas','Present tense & personal endings':'Přítomný čas a osobní koncovky',
+ 'Negative verb (en, et, ei)':'Záporné sloveso (en, et, ei)','Questions with -ko/-kö':'Otázky s -ko/-kö','Numbers & prices':'Čísla a ceny','Food & café':'Jídlo a kavárna',
+ 'Partitive case':'Partitiv','Inner location cases (-ssa, -sta, -Vn)':'Vnitřní místní pády (-ssa, -sta, -Vn)','Transport & directions':'Doprava a cesta',
+ 'Conditional (haluaisin)':'Kondicionál (haluaisin)','Outer location cases (-lla, -lta, -lle)':'Vnější místní pády (-lla, -lta, -lle)','Consonant gradation':'Střídání souhlásek',
+ 'Past tense (imperfekti)':'Minulý čas (imperfekti)','Work & office':'Práce a kancelář','Small talk at work':'Povídání v práci','Passive (puhutaan)':'Pasivum (puhutaan)','News & media':'Zprávy a média',
+ 'Introductions':'Seznamování','At the café':'V kavárně','Ordering food':'Objednávání jídla','Café':'Kavárna','Ordering at a buffet':'Objednávání v bufetu','Buffet / lunch place':'Bufet / jídelna',
+ 'Getting around':'Na cestách','At work':'V práci','Grocery store':'Obchod s potravinami','In the news':'Ve zprávách',
+ /* stats */
+ 'still settling':'se ještě usazuje','reviews due now':'k opakování teď','Exercises per day':'Cvičení za den','Known well, by level':'Dobře známé, podle úrovně','no content':'bez obsahu',
+ 'A sentence counts as known well once it would be remembered a week from now and you still recall it.':'Věta se počítá jako dobře známá, když by v paměti vydržela i za týden a stále si ji vybavíš.',
+ 'Habit':'Návyk','Streak:':'Série:','days. Today:':'dní. Dnes:',
+ 'The streak is only shown here and on the Learn screen. A missed day just resets it, with no messages and no penalties.':'Série se ukazuje jen tady a na obrazovce Učení. Vynechaný den ji jen vynuluje, bez zpráv a bez trestů.',
+ /* situations */
+ 'Pick situations for this course. Units and topics they need move to the front of your path, together with the grammar underneath. Nothing is removed, and you can change this any time.':'Vyber situace pro tento kurz. Oddíly a témata, která potřebují, se posunou na začátek tvé cesty, spolu s gramatikou, na které stojí. Nic se neodstraní a můžeš to kdykoli změnit.',
+ 'Your own':'Vlastní','Describe it in your own words: where you are, who you talk to, what you need to say and what you need to understand. For example: “I want to be able to order food at a buffet restaurant, understand and respond when they ask about ingredients or choices I am expected to make.”':'Popiš ji vlastními slovy: kde jsi, s kým mluvíš, co potřebuješ říct a čemu potřebuješ rozumět. Například: „Chci si umět objednat jídlo v bufetové restauraci, rozumět a odpovědět, když se ptají na suroviny nebo na to, co si mám vybrat.“',
+ 'New situation':'Nová situace','Where, with whom, what you say, what you hear':'Kde, s kým, co říkáš, co slyšíš','Add':'Přidat','no content yet':'zatím bez obsahu','Remove':'Odebrat','What your situations need':'Co tvé situace potřebují',
+ /* more */
+ 'Settings & prototype':'Nastavení a prototyp','Lenient accents':'Tolerantní diakritika','Letter bar':'Lišta písmen','Voice':'Hlas','No browser voice. Using the Claude voice for this prototype.':'Žádný hlas prohlížeče. Prototyp používá hlas Claude.',
+ 'Test voice':'Vyzkoušet hlas','Exercise types':'Typy cvičení','Word matching':'Spojování slov','new words at the start of a lesson':'nová slova na začátku lekce','Word tiles':'Skládání z dlaždic',
+ 'build the sentence from tiles':'sestav větu z dlaždic','Pick the meaning':'Vyber význam','choose the translation of a sentence':'vyber překlad věty','Listen & choose':'Poslech a výběr',
+ 'hear a sentence, choose its meaning':'poslechni si větu a vyber její význam','Fill the gap':'Doplň mezeru','one grammar form in a sentence':'jeden gramatický tvar ve větě',
+ 'Fade easy types':'Ubírat snadná cvičení','From this level on: no word matching, and tiles only for long sentences.':'Od této úrovně: žádné spojování slov a dlaždice jen u dlouhých vět.','Fade easy types from':'Ubírat snadná cvičení od','Never':'Nikdy',
+ 'Accents are ignored (ctyri = čtyři).':'Diakritika se nekontroluje (ctyri = čtyři).','All courses':'Všechny kurzy','Daily goal':'Denní cíl',
+ "Exercises per day across all courses. It's only shown to you, with no reminders yet.":'Cvičení za den ve všech kurzech. Vidíš ho jen ty a zatím bez připomínek.','Lower goal':'Snížit cíl','Raise goal':'Zvýšit cíl',
+ 'Progress data':'Data o pokroku','You are looking at simulated example progress.':'Díváš se na simulovaný ukázkový pokrok.','Your own progress from this browser.':'Tvůj vlastní pokrok z tohoto prohlížeče.',
+ 'Load example progress':'Načíst ukázkový pokrok','Tap again to erase':'Klepni znovu a smaže se','Notes on this prototype':'Poznámky k prototypu',
+ 'Notes are saved only in this browser. Copy them into the chat when we continue. Use the Note button on any screen.':'Poznámky se ukládají jen v tomto prohlížeči. Až budeme pokračovat, zkopíruj je do chatu. Tlačítko Poznámka je na každé obrazovce.',
+ 'Notes are saved with this page, so I can read them back when we continue. Use the Note button on any screen.':'Poznámky se ukládají se stránkou, takže si je přečtu, až budeme pokračovat. Tlačítko Poznámka je na každé obrazovce.',
+ 'The notes store isn’t reachable yet, so this list may be out of date. Use the Note button on any screen.':'Úložiště poznámek zatím není dostupné, seznam proto nemusí být aktuální. Tlačítko Poznámka je na každé obrazovce.',
+ 'Loading notes… Use the Note button on any screen.':'Načítám poznámky… Tlačítko Poznámka je na každé obrazovce.',
+ 'Copy all notes':'Zkopírovat všechny poznámky','Delete':'Smazat','No notes yet.':'Zatím žádné poznámky.','What this prototype covers':'Co prototyp pokrývá','Try it':'Vyzkoušej','Simulated':'Simulováno','Not yet':'Zatím ne',
+ 'Progress lives in this browser only. The content is a sample: 7–8 units and about 40–55 sentences per language.':'Pokrok je uložený jen v tomto prohlížeči. Obsah je ukázka: 7–8 oddílů a asi 40–55 vět na jazyk.',
+ 'Three courses, each with its own base language (Finnish from Czech)':'Tři kurzy, každý s vlastním výchozím jazykem (finština z češtiny)','Lesson path ordered by your situations':'Cesta lekcí seřazená podle tvých situací',
+ 'Custom situations':'Vlastní situace','Saved, but no content is written for them yet':'Uloží se, ale obsah pro ně zatím není napsaný',
+ 'Knowledge map: graph and level grid, mastery colours, situation overlay, tap to practise, history':'Mapa znalostí: graf a mřížka úrovní, barvy podle zvládnutí, zvýraznění situací, klepnutím procvičíš, historie',
+ 'Words: vocabulary overview with search, status filter and practice (Map → Words)':'Slova: přehled slovní zásoby s hledáním, filtrem stavu a procvičováním (Mapa → Slova)',
+ 'Map layout and design':'Rozvržení a vzhled mapy','Being redesigned after design research; this is a placeholder':'Po designovém výzkumu se předělává; tohle je zástupná verze',
+ 'Today: choose a new lesson or a repetition lesson':'Dnes: vyber novou lekci nebo opakování','Unit overview: the ⓘ on a unit card lists its grammar, words and sentences':'Přehled oddílu: ⓘ na kartě oddílu ukáže jeho gramatiku, slova a věty',
+ 'Respond: hear what someone says, pick or type your answer (Finnish buffet unit)':'Odpověz: slyšíš, co ti někdo říká, a vybereš nebo napíšeš odpověď (finský oddíl o bufetu)',
+ 'Practise the visit: scripted run-through of a whole visit as a chat (Finnish buffet unit)':'Nácvik návštěvy: celá návštěva podle scénáře jako chat (finský oddíl o bufetu)',
+ 'Conversation practice per situation area (role-play with the AI model)':'Konverzace pro každou oblast situací (hraní rolí s AI modelem)','Phase 3; shown on the path, locked':'Fáze 3; na cestě je vidět, zamčené',
+ 'Situation described in your own words':'Situace popsaná vlastními slovy','Saved; in the real app I write the content from it':'Uloží se; ve skutečné aplikaci z ní napíšu obsah','“I don’t know” in every exercise':'„Nevím“ v každém cvičení',
+ 'Typed translation in both directions, word tiles, dictation':'Psaný překlad oběma směry, dlaždice, diktát','New sentence card, word matching, pick the meaning, listen & choose, fill the gap':'Karta nové věty, spojování slov, výběr významu, poslech a výběr, doplňování',
+ 'Word flashcards with self-rating; “Word cards” review':'Kartičky slov se sebehodnocením; opakování „Kartičky slov“',
+ 'Exercise type chosen by how strong each sentence is; quick checks and test-outs typed only':'Typ cvičení podle toho, jak pevně umíš každou větu; rychlé kontroly a testy jen psané',
+ 'Per-course exercise settings (Settings)':'Nastavení cvičení pro každý kurz (Více)','Speaking: shadowing, say the translation':'Mluvení: stínování, řekni překlad','Phase 2, opt-in sessions':'Fáze 2, dobrovolná sezení',
+ 'Free writing checked by AI':'Volné psaní kontrolované AI','Phase 3':'Fáze 3','Letter bar and lenient mode; accents ignored in Czech answers':'Lišta písmen a tolerantní režim; v českých odpovědích se diakritika nekontroluje',
+ 'Tap a word for its meaning and base form':'Klepnutím na slovo uvidíš význam a základní tvar','Grammar note per unit':'Gramatická poznámka ke každému oddílu',
+ 'Test out of a unit (Finnish, French)':'Přeskočení oddílu testem (finština, francouzština)','German refresher with quick checks':'Opakování němčiny s rychlými kontrolami',
+ 'Spaced review':'Rozložené opakování','Simplified FSRS-like scheduler. The real app uses ts-fsrs.':'Zjednodušený plánovač podobný FSRS. Skutečná aplikace používá ts-fsrs.',
+ 'Stats, daily goal, streak':'Statistiky, denní cíl, série','Login and sync across devices':'Přihlášení a synchronizace mezi zařízeními','Phase 1 build (Supabase)':'Fáze 1 (Supabase)',
+ 'Installable on the phone (PWA)':'Instalace do telefonu (PWA)','Phase 1 build':'Fáze 1','CSV and Anki import, content editor':'Import z CSV a Anki, editor obsahu','Phase 2':'Fáze 2',
+ 'Phone reminders':'Připomínky v telefonu','“Why?” explanations and generated lessons':'Vysvětlení „Proč?“ a generované lekce','Phase 3, on-prem model':'Fáze 3, lokální model',
+ 'Interface in the course’s base language (Czech for Finnish)':'Rozhraní ve výchozím jazyce kurzu (čeština u finštiny)',
+ /* sheets */
+ 'average recall now':'průměrné vybavení teď','No sentences for this topic yet. In the real app I write them, and later the model can generate them.':'K tomuto tématu zatím nejsou věty. Ve skutečné aplikaci je napíšu a později je může vytvořit model.',
+ 'Builds on':'Navazuje na','Leads to':'Vede k','Needed first by a topic your situations use':'Nejdřív ho potřebuje téma, které tvé situace používají','Practise this topic':'Procvičit téma',
+ 'Part of':'Součást','Grammar & topics':'Gramatika a témata','Exercises':'Cvičení','Sentences':'Věty','Base form:':'Základní tvar:',
+ 'What’s missing, confusing or wrong here? It\'s saved with the page so we can go through it later.':'Co tu chybí, mate nebo je špatně? Uloží se se stránkou, abychom to mohli později projít.',
+ 'Your note':'Tvoje poznámka',"E.g. I'd want to hear the sentence again after answering":'Např. po odpovědi chci větu slyšet znovu','Save note':'Uložit poznámku',
+ /* sessions */
+ 'Close session':'Zavřít cvičení','Add a note':'Přidat poznámku','Before you start':'Než začneš','the whole visit':'celá návštěva','practice':'procvičování','refresh':'opakování',
+ "Go through the whole visit, start to finish. When the staff speak, first pick what they said, then answer them. Sometimes it's your turn to start the next part of the conversation. Answers come from this unit's sentences.":'Projdi celou návštěvu od začátku do konce. Když obsluha promluví, nejdřív vyber, co řekla, a pak odpověz. Někdy jsi na řadě ty a začínáš další část rozhovoru. Odpovědi pocházejí z vět tohoto oddílu.',
+ 'This is the scripted version: the staff always say the same thing. Once the AI model is connected, they will react to whatever you say.':'Tohle je verze podle scénáře: obsluha říká pořád totéž. Až bude připojený AI model, bude reagovat na cokoli, co řekneš.',
+ 'Type my answers':'Odpovědi napíšu','Pick my answers':'Odpovědi vyberu','Staff':'Obsluha','You':'Ty','Better:':'Lépe:','Show text':'Ukázat text','What did they say?':'Co říkali?',
+ "I didn't catch it":'Nerozumím','You understood them.':'Pochopeno správně.','Here is what they said.':'Tohle říkali.','Your turn':'Jsi na řadě','Finish':'Dokončit',
+ "I don't know":'Nevím','Say it':'Říct','Fine, with a typo':'Dobře, s překlepem','Almost: check the accents':'Skoro: zkontroluj diakritiku','Good':'Dobře','Not quite':'Ne tak docela',
+ "They'd understand this best:":'Nejlépe by rozuměli tomuhle:','Continue':'Pokračovat','What does it mean?':'Co to znamená?','Word card':'Kartička slova','tap to flip':'klepni a otoč',
+ 'how well did you know it?':'jak dobře to znáš?','Flip card':'Otočit kartičku','Again':'Znovu','Hard':'Těžké','Easy':'Snadné','Show meaning':'Ukázat význam','Show word':'Ukázat slovo',
+ 'Match the new words':'Spoj nová slova','All matched':'Vše spojeno','All matched, no mistakes':'Vše spojeno, bez chyb','New sentence':'Nová věta','They say':'Říkají','You answer':'Odpovídáš',
+ 'Tap an underlined word for its meaning and base form. No answer needed.':'Klepnutím na podtržené slovo uvidíš význam a základní tvar. Odpovídat nemusíš.','Got it':'Rozumím',
+ 'Your answer':'Tvoje odpověď','Tap an underlined word to see what it means.':'Klepni na podtržené slovo a uvidíš, co znamená.','Listen, then pick the meaning':'Poslechni si a vyber význam',
+ 'Play sentence':'Přehrát větu','Slower':'Pomaleji',"I can't listen right now":'Teď nemůžu poslouchat','Respond':'Odpověz','Someone says this to you. Answer them.':'Někdo ti tohle říká. Odpověz.',
+ 'Play what they say':'Přehrát, co říkají','Show what they said':'Ukázat, co říkali','Missing word':'Chybějící slovo','Type what you hear':'Napiš, co slyšíš','Check':'Zkontrolovat',
+ 'Correct':'Správně','Correct, with a typo':'Správně, s překlepem','Almost':'Skoro','Check the accents':'Zkontroluj diakritiku','Here’s the answer':'Tady je odpověď','Correct answer':'Správná odpověď',
+ 'They said:':'Říkali:','Why?':'Proč?','Phase 3: connects to your on-prem model':'Fáze 3: napojí se na tvůj lokální model','“Why?” arrives with the AI model (phase 3).':'„Proč?“ přijde s AI modelem (fáze 3).',
+ 'Accents are ignored in Czech answers.':'V českých odpovědích se diakritika nekontroluje.','Almost: check the accents. Lenient mode counts this as correct.':'Skoro: zkontroluj diakritiku. Tolerantní režim to počítá jako správně.',
+ 'Only the accents differ. Turn on lenient mode in More to count this as almost right.':'Liší se jen diakritika. Když ve Více zapneš tolerantní režim, bude se to počítat jako skoro správně.','You have a typo.':'Máš tam překlep.',
+ 'Counted as a miss.':'Počítá se jako chyba.','Counted as a miss, with no guessing needed. It comes back at the end of this session and soon in your reviews.':'Počítá se jako chyba, bez hádání. Vrátí se na konci tohoto cvičení a brzy v opakování.',
+ 'Done':'Hotovo','You tested out. The whole unit is now in your reviews with long intervals.':'Test máš za sebou. Celý oddíl je teď v opakování s dlouhými intervaly.',
+ 'Not yet. Start the lessons. What you got right already counts.':'Zatím ne. Začni lekcemi. Správné odpovědi se už počítají.',
+ 'With the AI model connected, this becomes a real conversation where the staff react to what you say.':'S připojeným AI modelem se z toho stane skutečný rozhovor, kde obsluha reaguje na to, co řekneš.',
+ 'Practise weakest':'Procvičit nejslabší',
+ /* toasts */
+ 'Nothing to practise here right now.':'Tady teď není co procvičovat.','Example progress loaded.':'Ukázkový pokrok načten.','Progress erased. Situations and settings are kept.':'Pokrok smazán. Situace a nastavení zůstávají.',
+ 'Note saved.':'Poznámka uložena.','Notes copied. Paste them into the chat.':'Poznámky zkopírovány. Vlož je do chatu.','Could not copy. Select the notes and copy them by hand.':'Kopírování selhalo. Označ poznámky a zkopíruj je ručně.',
+ 'Could not delete the note.':'Poznámku se nepodařilo smazat.'};
+const L_='(Finnish|German|French|Czech|English)';
+const R=(s)=>new RegExp('^'+s+'$');
+const UI_CS_RE=[
+ [/^(\d+) sentences?$/,m=>`${m[1]} ${pl(+m[1],'věta','věty','vět')}`],
+ [/^(\d+) words?$/,m=>`${m[1]} ${pl(+m[1],'slovo','slova','slov')}`],
+ [/^(\d+)\/(\d+) (started|checked)$/,m=>`${m[1]}/${m[2]} ${m[3]==='started'?'začato':'zkontrolováno'}`],
+ [/^(\d+)\/(\d+) units done · needs the AI model$/,m=>`${m[1]}/${m[2]} oddílů hotovo · potřebuje AI model`],
+ [/^of (\d+) exercises(\.?)$/,m=>`z ${m[1]} cvičení${m[2]}`],
+ [/^(\d+) days ago(?: · (.+))?$/,m=>`před ${m[1]} ${+m[1]===1?'dnem':'dny'}`+(m[2]?' · '+m[2]:'')],
+ [/^(\d+) sentences you're about to forget, weakest first\. Nothing new\.$/,m=>`Věty, které brzy zapomeneš (${m[1]}), nejslabší napřed. Nic nového.`],
+ [/^Nothing is due\. Practise the (\d+) sentences you know least well instead\.$/,m=>`Nic není na řadě. Procvič místo toho věty, které umíš nejhůř (${m[1]}).`],
+ [/^(.+): up to (\d+) new sentences: first look, tiles, fill the gap, choices, then typing and listening \(about (\d+) min\)\.$/,m=>`${m[1]}: až ${m[2]} nových vět: první pohled, dlaždice, doplňování, výběr, pak psaní a poslech (asi ${m[3]} min).`],
+ [/^Start: (.+)$/,m=>'Začít: '+tr(m[1])],
+ [/^Review · (\d+) due$/,m=>`Opakovat · ${m[1]} na řadě`],
+ [/^Practise weakest · (\d+)$/,m=>`Procvičit nejslabší · ${m[1]}`],
+ [/^Word cards · (\d+)$/,m=>`Kartičky slov · ${m[1]}`],
+ [/^Conversation practice · phase (\d+)$/,m=>`Konverzace · fáze ${m[1]}`],
+ [/^Run through: (.+)$/,m=>'Projít: '+tr(m[1])],
+ [/^(.+): the whole visit$/,m=>tr(m[1])+': celá návštěva'],
+ [/^What's in (.+)$/,m=>'Co je v oddílu '+m[1]],
+ [/^For: (.+)$/,m=>'Pro: '+trList(m[1])],
+ [/^Needed first: (.+)$/,m=>'Nejdřív potřeba: '+trList(m[1])],
+ [/^Needed for your situations: (.+)$/,m=>'Potřebné pro tvé situace: '+trList(m[1])],
+ [/^In units: (.+)$/,m=>'V oddílech: '+m[1]],
+ [/^Seen as: (.+)$/,m=>'Tvary: '+m[1]],
+ [/^Mixed up: (.+)\.$/,m=>`Spletené: ${m[1]}.`],
+ [/^Browser voice: (.+)$/,m=>'Hlas prohlížeče: '+m[1]],
+ [/^Test out: (.+)$/,m=>'Test: '+m[1]],
+ [/^Note about (.+)$/,m=>'Poznámka · '+tr(m[1])],
+ [/^Could not save the note: (.+)$/,m=>'Poznámku se nepodařilo uložit: '+m[1]],
+ [/^(.+): (Not started|Learning|Solid|Fading|No content yet)$/,m=>tr(m[1])+': '+tr(m[2])],
+ [R(L_+' (map|stats)'),m=>(m[2]==='map'?'Mapa':'Statistiky')+' · '+LN[m[1]].nom],
+ [R(L_+' from '+L_+' · (refresher|some basics)'),m=>`${cap(LN[m[1]].nom)} z ${LN[m[2]].gen} · ${m[3]==='refresher'?'opakování':'základy'}`],
+ [R(L_+' → '+L_),m=>`${cap(LN[m[1]].nom)} → ${LN[m[2]].nom}`],
+ [R('Find a word, in '+L_+' or '+L_),m=>`Najdi slovo, ${LN[m[1]].adv} nebo ${LN[m[2]].adv}`],
+ [R('Where will you use '+L_+'\\?'),m=>`Kde budeš používat ${LN[m[1]].acc}?`],
+ [R('A missing accent in an? '+L_+' answer counts as almost right, and the correct spelling is shown\\.'),m=>`Když v odpovědi ${LN[m[1]].adv} chybí diakritika, počítá se to jako skoro správně a ukáže se správný pravopis.`],
+ [R('Shown above the keyboard when you answer in '+L_+'\\.'),m=>`Zobrazí se nad klávesnicí, když odpovídáš ${LN[m[1]].adv}.`],
+ [R('No '+L_+' voice (?:found )?in this browser\\.( The real app checks this in Settings\\.)?'),m=>`V tomto prohlížeči není ${LN[m[1]].adj}ý hlas.`+(m[2]?' Skutečná aplikace to kontroluje v nastavení.':'')],
+ [R("Switch off types you don't want in "+L_+' lessons and reviews\\. Typed translation and dictation are always on\\.'),m=>`Vypni typy, které nechceš v lekcích a opakování ${LN[m[1]].gen}. Psaný překlad a diktát jsou zapnuté vždy.`],
+ [R('Answers in '+L_),m=>`Odpovědi ${LN[m[1]].adv}`],
+ [R('Build the sentence in '+L_),m=>`Sestav větu ${LN[m[1]].adv}`],
+ [R('Translate into '+L_),m=>`Přelož do ${LN[m[1]].gen}`],
+ [R('Your answer in '+L_),m=>`Tvoje odpověď ${LN[m[1]].adv}`],
+ [R('Respond in '+L_),m=>`Odpověz ${LN[m[1]].adv}`],
+ [R('Say or think it in '+L_),m=>`Řekni nebo si to pomysli ${LN[m[1]].adv}`],
+ [R('What you heard, in '+L_),m=>`Co slyšíš, ${LN[m[1]].adv}`],
+ [R('Back to '+L_),m=>`Zpět na ${LN[m[1]].acc}`],
+ [R(L_+' letters'),m=>`Písmena: ${LN[m[1]].nom}`],
+ [R(L_+':'),m=>`${cap(LN[m[1]].adv)}:`],
+ [R('Tap an? '+L_+' word, then its meaning\\. '+L_+' words are read aloud when tapped\\.'),m=>`Klepni na ${LN[m[1]].adj}é slovo a pak na jeho význam. ${cap(LN[m[1]].adj)}á slova se po klepnutí přečtou nahlas.`],
+ [/^Not quite: you picked “(.+)”\.$/,m=>`Ne tak docela: tvoje volba byla „${m[1]}“.`],
+ [/^(\d+) exercises · (\d+) correct on the first try(?: \((\d+)%\))?$/,m=>`Cvičení: ${m[1]} · napoprvé správně: ${m[2]}`+(m[3]?` (${m[3]} %)`:'')],
+ [/^Understood (\d+) of (\d+) staff lines on the first try\.$/,m=>`Napoprvé pochopeno ${m[1]} z ${m[2]} replik obsluhy.`],
+ [/^(\d+) of (\d+) answers fit the conversation\. The sentences you used are scheduled in your reviews\.$/,m=>`Do rozhovoru sedí ${m[1]} z ${m[2]} odpovědí. Použité věty jsou naplánované v opakování.`],
+ [/^(\d+) still solid and scheduled weeks out\. (\d+) go into refresh lessons and reviews\.$/,m=>`Pevné a naplánované na týdny dopředu: ${m[1]}. Do opakovacích lekcí a opakování: ${m[2]}.`],
+ [/^Today: (\d+) of (\d+) exercises\.$/,m=>`Dnes: ${m[1]} z ${m[2]} cvičení.`],
+ [/^(\d+) of (\d+) sentences started$/,m=>`Začato ${m[1]} z ${m[2]} vět`],
+ [/^sentences known well \(of (\d+)\)$/,m=>`dobře známých vět (z ${m[1]})`],
+ [/^accuracy, last (\d+) days$/,m=>`úspěšnost za posledních ${m[1]} dní`],
+ [/^Last (\d+) days\. Green bars are correct answers, red bars are misses\.$/,m=>`Posledních ${m[1]} dní. Zelené sloupce jsou správné odpovědi, červené chyby.`],
+ [/^(\d+) topics: (\d+) solid, (\d+) in progress, (\d+) not started(?:, (\d+) without content yet)?$/,m=>`Témata: ${m[1]} · pevná: ${m[2]} · rozpracovaná: ${m[3]} · nezačatá: ${m[4]}`+(m[5]?` · bez obsahu: ${m[5]}`:'')],
+ [/^(\d+) solid · (\d+) learning · (\d+) fading · (\d+) not started · (\d+) without content yet$/,m=>`Pevné: ${m[1]} · učím se: ${m[2]} · slábne: ${m[3]} · nezačato: ${m[4]} · bez obsahu: ${m[5]}`],
+ [/^(\d+) words in this course: (\d+) solid · (\d+) learning · (\d+) fading · (\d+) not started$/,m=>`Slov v kurzu: ${m[1]} · pevná: ${m[2]} · učím se: ${m[3]} · slábnou: ${m[4]} · nezačatá: ${m[5]}`],
+ [/^Tiles, typed translation and dictation for every sentence(?:, fill the gap for (\d+) of them)?, plus word matching and choice exercises in lessons\.$/,m=>`Dlaždice, psaný překlad a diktát u každé věty${m[1]?`, doplňování u ${m[1]} z nich`:''}, k tomu v lekcích spojování slov a výběr z možností.`],
+ [/^· (.+)\. Other places in this area: (.+)\.$/,m=>`· ${tr(m[1])}. Další místa v této oblasti: ${m[2]==='none yet'?'zatím žádná':trList(m[2])}.`]];
+const TR_CACHE=new Map();
+function tr(s){
+  if(UI()!=='cs'||!s) return s;
+  if(Object.prototype.hasOwnProperty.call(UI_CS,s)) return UI_CS[s];
+  if(TR_CACHE.has(s)) return TR_CACHE.get(s);
+  let out=s;
+  for(const [re,fn] of UI_CS_RE){const m=s.match(re);if(m){out=fn(m);break;}}
+  if(out===s&&s.startsWith('· ')) out='· '+tr(s.slice(2));
+  else if(out===s&&s.includes(' · ')) out=s.split(' · ').map(tr).join(' · ');
+  TR_CACHE.set(s,out); return out;}
+/* Keep the surrounding spaces; skip text without letters. */
+function trText(v){if(UI()!=='cs'||!/[A-Za-z]/.test(v))return v;const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);const t=tr(m[2]);return t===m[2]?v:m[1]+t+m[3];}
+const UI_ATTRS=['aria-label','title','placeholder'];
+/* Course content sits in elements with their own lang (the target language), so it is never touched. */
+function contentNode(el){const l=el.closest&&el.closest('[lang]');return !!l&&l!==document.documentElement;}
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('textarea,script,style')||contentNode(p))return;const v=n.nodeValue,t=trText(v);if(t!==v)n.nodeValue=t;return;}
+  if(n.nodeType!==1||n.matches('textarea,script,style'))return;
+  if(!contentNode(n)) for(const a of UI_ATTRS){const v=n.getAttribute(a);if(v){const t=trText(v);if(t!==v)n.setAttribute(a,t);}}
+  for(const c of n.childNodes) trNode(c);}
+function startTranslator(){
+  if(typeof MutationObserver==='undefined') return;
+  const obs=new MutationObserver(list=>{if(UI()!=='cs')return;for(const r of list){
+    if(r.type==='childList') r.addedNodes.forEach(trNode);
+    else if(r.type==='characterData') trNode(r.target);
+    else if(r.type==='attributes') trNode(r.target);}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:UI_ATTRS});}
 
 /* ============================== AUDIO ============================== */
 let ttsCap=null;
@@ -988,7 +1214,8 @@ function renderChrome(){
    <div class="course-meta">${c.name} from ${c.baseName} · ${c.mode==='refresher'?'refresher':'some basics'}</div>`;
   $('#tabs').innerHTML=TABS.map(([id,label,ic])=>`<a href="#${id}" ${route()===id?'aria-current="page"':''}>${ICON[ic]}<span>${label}</span></a>`).join('');
 }
-function render(){renderChrome();const r=route();const v=$('#view');
+function render(){document.documentElement.lang=C().base;$('#fab-l').textContent=tr('Note');$('.fab').setAttribute('aria-label',tr('Add a note about this screen'));$('.tabs').setAttribute('aria-label',tr('Main'));
+  renderChrome();const r=route();const v=$('#view');
   v.innerHTML=r==='map'?viewMap():r==='stats'?viewStats():r==='situations'?viewSituations():r==='more'?viewMore():viewLearn();}
 
 /* ============================== LEARN ============================== */
@@ -1079,7 +1306,7 @@ function mapInner(){
     if(a.x===b.x){ edges+=`<path ${ec} d="M${a.x+W} ${a.y+H/2} C${a.x+W+40} ${a.y+H/2} ${b.x+W+40} ${b.y+H/2} ${b.x+W+4} ${b.y+H/2}" fill="none" stroke="${col}" stroke-width="${hi?2:1.5}" marker-end="url(#ar${hi?'h':''})"/>`; }
     else edges+=`<path ${ec} d="M${a.x+W} ${a.y+H/2} C${a.x+W+40} ${a.y+H/2} ${b.x-40} ${b.y+H/2} ${b.x-4} ${b.y+H/2}" fill="none" stroke="${col}" stroke-width="${hi?2:1.5}" marker-end="url(#ar${hi?'h':''})"/>`;}
   const wrap=s=>{const w=s.split(' '),lines=[''];for(const x of w){if((lines[lines.length-1]+' '+x).trim().length>24&&lines.length<2)lines.push(x);else lines[lines.length-1]=(lines[lines.length-1]+' '+x).trim();}return lines;};
-  const nodes=c.topics.map(x=>{const p=pos[x.id],s=stat[x.id],ln=wrap(x.name);
+  const nodes=c.topics.map(x=>{const p=pos[x.id],s=stat[x.id],ln=wrap(tr(x.name));
     return`<g class="node" data-act="topic" data-t="${x.id}" tabindex="0" role="button" aria-label="${esc(x.name)}: ${STATE_NAME[s.state]}">
       ${need(x.id)?`<rect x="${p.x-4}" y="${p.y-4}" width="${W+8}" height="${H+8}" rx="14" fill="none" stroke="var(--accent)" stroke-width="2"/>`:''}
       <rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="10" fill="${fill[s.state]}" stroke="${stroke[s.state]}" stroke-width="1.5" ${s.state==='empty'?'stroke-dasharray="4 3"':''}/>
@@ -1154,7 +1381,7 @@ function viewMap(){
      ${mapMode==='words'?'':`<label class="row small" for="overlay"><input type="checkbox" id="overlay" ${mapOverlay?'checked':''}> Highlight what my situations need</label>`}
      <div class="scrub" style="width:100%"><label class="small" for="scrub">Show the map as it was</label>
        <input type="range" id="scrub" min="-42" max="0" step="1" value="${-mapDays}">
-       <span class="small" id="scrub-label" style="min-width:110px;font-variant-numeric:tabular-nums">${mapDays?mapDays+' days ago · '+d.toLocaleDateString():'Today'}</span></div>
+       <span class="small" id="scrub-label" style="min-width:110px;font-variant-numeric:tabular-nums">${mapDays?mapDays+' days ago · '+d.toLocaleDateString(LOC()):'Today'}</span></div>
    </div>
    <div id="mapwrap">${mapInner()}</div></div>`;
 }
@@ -1206,7 +1433,7 @@ function viewSituations(){
 
 /* ============================== MORE ============================== */
 const COVERAGE=[
- ['Three courses, each with its own base language (Finnish from Czech)','in'],['Lesson path ordered by your situations','in'],
+ ['Three courses, each with its own base language (Finnish from Czech)','in'],['Interface in the course’s base language (Czech for Finnish)','in'],['Lesson path ordered by your situations','in'],
  ['Custom situations','mock','Saved, but no content is written for them yet'],['Knowledge map: graph and level grid, mastery colours, situation overlay, tap to practise, history','in'],
  ['Words: vocabulary overview with search, status filter and practice (Map → Words)','in'],['Map layout and design','mock','Being redesigned after design research; this is a placeholder'],
  ['Today: choose a new lesson or a repetition lesson','in'],['Unit overview: the ⓘ on a unit card lists its grammar, words and sentences','in'],['Respond: hear what someone says, pick or type your answer (Finnish buffet unit)','in'],['Practise the visit: scripted run-through of a whole visit as a chat (Finnish buffet unit)','in'],['Conversation practice per situation area (role-play with the AI model)','later','Phase 3; shown on the path, locked'],['Situation described in your own words','mock','Saved; in the real app I write the content from it'],['“I don’t know” in every exercise','in'],
@@ -1239,7 +1466,7 @@ function viewMore(){
    </section>
    <section class="panel"><h2>Notes on this prototype</h2><p class="small muted">${nm} Use the Note button on any screen.</p>
     ${notesMode==='local'&&notes.length?`<div class="row"><button class="btn small" data-act="copy-notes">Copy all notes</button></div>`:''}
-    <div class="notes-list">${notes.length?notes.map(n=>`<div class="note-item"><span class="small muted">${esc(n.screen||'')} · ${esc((COURSES[n.course]||{}).name||'')} · ${new Date(n.at).toLocaleString()}</span><span>${esc(n.text)}</span><button class="btn small ghost" style="align-self:flex-start" data-act="del-note" data-id="${esc(n.id)}">Delete</button></div>`).join(''):'<p class="muted small">No notes yet.</p>'}</div></section>
+    <div class="notes-list">${notes.length?notes.map(n=>`<div class="note-item"><span class="small muted">${esc(n.screen||'')} · ${esc((COURSES[n.course]||{}).name||'')} · ${new Date(n.at).toLocaleString(LOC())}</span><span>${esc(n.text)}</span><button class="btn small ghost" style="align-self:flex-start" data-act="del-note" data-id="${esc(n.id)}">Delete</button></div>`).join(''):'<p class="muted small">No notes yet.</p>'}</div></section>
    <section class="panel"><h2>What this prototype covers</h2>
     <div class="cov">${COVERAGE.map(([f,s,n])=>`<div><span>${f}</span>${n?`<p class="small muted">${n}</p>`:''}</div><span class="status ${s}">${s==='in'?'Try it':s==='mock'?'Simulated':'Not yet'}</span>`).join('')}</div>
     <p class="small muted">Progress lives in this browser only. The content is a sample: 7–8 units and about 40–55 sentences per language.</p></section></div>`;
@@ -1635,7 +1862,7 @@ const ACT={
  note:()=>noteSheet(),
  'save-note':async d=>{const t=$('#note-text').value.trim();if(!t){$('#note-text').focus();return;}if(await saveNote(t,d.screen)){closeSheet();toast('Note saved.');if(route()==='more')render();}},
  'del-note':d=>deleteNote(d.id),
- 'copy-notes':async()=>{const txt=notes.map(n=>`[${n.screen||''} · ${(COURSES[n.course]||{}).name||''} · ${new Date(n.at).toLocaleString()}]\n${n.text}`).join('\n\n');
+ 'copy-notes':async()=>{const txt=notes.map(n=>`[${n.screen||''} · ${(COURSES[n.course]||{}).name||''} · ${new Date(n.at).toLocaleString(LOC())}]\n${n.text}`).join('\n\n');
    try{await navigator.clipboard.writeText(txt);toast('Notes copied. Paste them into the chat.');}catch(e){toast('Could not copy. Select the notes and copy them by hand.');}}};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=ACT[el.dataset.act];if(a){e.preventDefault();a(el.dataset);}});
 document.addEventListener('keydown',e=>{
@@ -1651,7 +1878,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('#letterbar'))e.
 document.addEventListener('input',e=>{
   if(e.target.id==='ans'&&S){S.input=e.target.value;const b=$('#checkbtn');if(b)b.disabled=!S.input.trim();}
   if(e.target.id==='scrub'){mapDays=-(+e.target.value);const d=new Date(Date.now()-mapDays*DAY);
-    $('#scrub-label').textContent=mapDays?mapDays+' days ago · '+d.toLocaleDateString():'Today';if(mapMode==='words')$('#wlist').innerHTML=wordsList();else $('#mapwrap').innerHTML=mapInner();
+    $('#scrub-label').textContent=mapDays?mapDays+' days ago · '+d.toLocaleDateString(LOC()):'Today';if(mapMode==='words')$('#wlist').innerHTML=wordsList();else $('#mapwrap').innerHTML=mapInner();
     $('#map-sum').textContent=mapSumText();}
   if(e.target.id==='wq'){wQuery=e.target.value;$('#wlist').innerHTML=wordsList();}
 });
@@ -1666,5 +1893,5 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-form="cus
   state.custom[state.course].push(v.slice(0,500));save();render();});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 try{window.speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{if(route()==='more')render();});}catch(e){}
-render();
+startTranslator();render();
 </script>
