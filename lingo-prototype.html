@@ -258,6 +258,7 @@ const COURSES={
 fi:{code:'fi',name:'Finnish',base:'cs',baseName:'Czech',tts:'fi',letters:['ä','ö','å'],mode:'basics',
  topics:[
   T('fi_greet','Greetings & introductions','A1','social',[],['smalltalk']),
+  T('fi_family','Family & free time','A1','social',[],['family','hobbies']),
   T('fi_verbs','Present tense & personal endings','A1','verbs',[],[]),
   T('fi_neg','Negative verb (en, et, ei)','A1','verbs',['fi_verbs'],[]),
   T('fi_question','Questions with -ko/-kö','A1','sent',['fi_verbs'],['smalltalk']),
@@ -350,7 +351,52 @@ fi:{code:'fi',name:'Finnish',base:'cs',baseName:'Czech',tts:'fi',letters:['ä','
     ['Olin mökillä.','Byl jsem na chatě.',['Byla jsem na chatě.'],['fi_small','fi_past','fi_ext','fi_grad']],
     ['Lähetän sinulle sähköpostin.','Pošlu ti e-mail.',['Pošlu ti mail.'],['fi_work','fi_ext']],
     ['Voitko auttaa minua?','Můžeš mi pomoct?',['Můžeš mi pomoci?','Můžete mi pomoct?','Můžete mi pomoci?'],['fi_work','fi_question','fi_part']],
-    ['Työpäivä oli pitkä.','Pracovní den byl dlouhý.',[],['fi_work','fi_past']]]}],
+    ['Työpäivä oli pitkä.','Pracovní den byl dlouhý.',[],['fi_work','fi_past']]]},
+  {id:'u6',title:'Kaupassa',sub:'Shopping',level:'A1',area:'Shopping',place:'Grocery store',
+   script:[
+    {they:'Hei! Voinko auttaa?',theyB:'Dobrý den! Můžu pomoct?',task:'Zeptej se, kde je mléko.',ans:'Missä on maito?',wrong:['Tämä on liian kallis.','Kyllä, kiitos.','Ei ole.']},
+    {they:'Maito on tuolla, oikealla.',theyB:'Mléko je tamhle, vpravo.',task:'Zeptej se, kolik stojí rajčata.',ans:'Paljonko tomaatit maksavat?',wrong:['Missä on maito?','Ei ole.','Kaksi kiloa, kiitos.']},
+    {they:'Kolme euroa kilo. Kuinka paljon?',theyB:'Tři eura za kilo. Kolik?',ans:'Kaksi kiloa, kiitos.'},
+    {they:'Onko sinulla bonuskortti?',theyB:'Máš věrnostní kartu?',ans:'Ei ole.'},
+    {they:'Tarvitsetko kassin?',theyB:'Potřebuješ tašku?',ans:'Kyllä, kiitos.'},
+    {they:'Kuusi euroa. Kiitos ja hei hei!',theyB:'Šest eur. Děkuji a nashle!'}],
+   note:`<p>Když kupuješ <b>nějaké množství</b>, věc je v <b>partitivu</b>: <i>ostan leipää ja juustoa</i> = koupím (nějaký) chleba a sýr. Po číslech také: <i>kaksi kilo<b>a</b></i>.</p>
+<p><b>Onko teillä…?</b> = Máte…? (doslova „je u vás…?“). <b>Onko sinulla…?</b> = Máš…?</p>
+<p>Krátká odpověď na <i>onko</i>: <b>on</b> (je / mám) nebo <b>ei ole</b> (není / nemám).</p>
+<p>Sloveso se shoduje s podmětem i v množném čísle: <i>tomaatit maksa<b>vat</b></i> = rajčata stojí.</p>`,
+   items:[
+    ['Missä on maito?','Kde je mléko?',['Kde najdu mléko?'],['fi_shop','fi_loc']],
+    ['Ostan leipää ja juustoa.','Koupím chleba a sýr.',['Kupuji chleba a sýr.','Kupuju chleba a sýr.','Koupím chléb a sýr.','Kupuji chléb a sýr.'],['fi_shop','fi_part']],
+    ['Paljonko tomaatit maksavat?','Kolik stojí rajčata?',['Kolik stojí ta rajčata?'],['fi_shop','fi_numbers']],
+    ['Kaksi kiloa, kiitos.','Dvě kila, prosím.',['Dvě kila, děkuji.','Dvě kila.'],['fi_shop','fi_numbers','fi_part'],{q:'Kuinka paljon tomaatteja?',qb:'Kolik rajčat?',wrong:['Kyllä, kiitos.','Ei ole.','Missä on maito?'],alts:['Kaksi kiloa.']}],
+    ['Ei ole.','Nemám.',['Ne, nemám.','Nemám ji.'],['fi_shop','fi_neg'],{q:'Onko sinulla bonuskortti?',qb:'Máš věrnostní kartu?',wrong:['Kaksi kiloa, kiitos.','Kyllä, kiitos.','Kortilla.'],alts:['Ei ole, kiitos.']}],
+    ['Kyllä, kiitos.','Ano, děkuji.',['Ano, prosím.','Jo, díky.','Ano, děkuju.'],['fi_shop'],{q:'Tarvitsetko kassin?',qb:'Potřebuješ tašku?',wrong:['Ei ole.','Kaksi kiloa, kiitos.','Mukaan, kiitos.'],alts:['Kyllä kiitos.','Kyllä.']}],
+    ['Onko teillä gluteenitonta leipää?','Máte bezlepkový chleba?',['Máte bezlepkový chléb?','Máte chleba bez lepku?'],['fi_shop','fi_question','fi_part']],
+    ['Tämä on liian kallis.','Tohle je moc drahé.',['Tohle je příliš drahé.','To je moc drahé.','Je to moc drahé.','To je příliš drahé.'],['fi_shop']]]},
+  {id:'u7',title:'Perhe ja vapaa-aika',sub:'Family & free time',level:'A2',
+   note:`<p><b>Minulla on</b> = mám. Po čísle je věc v partitivu: <i>kaksi <b>lasta</b></i> (lapsi → lasta) = dvě děti.</p>
+<p><b>Přivlastňovací přípona</b> nahrazuje „můj“: veli → veli<b>ni</b> = můj bratr.</p>
+<p><b>Pitää + -sta / -stä</b> = mít rád: <i>pidän kirjo<b>ista</b></i> = mám rád knihy.</p>
+<p><b>Käydä + -massa</b> = zajít si něco dělat: <i>kävin uimassa</i> = byl/a jsem si zaplavat.</p>`,
+   items:[
+    ['Minulla on kaksi lasta.','Mám dvě děti.',[],['fi_family','fi_ext','fi_part','fi_numbers']],
+    ['Veljeni asuu Tampereella.','Můj bratr bydlí v Tampere.',['Bratr bydlí v Tampere.','Můj bratr bydlí v Tampeře.','Bratr bydlí v Tampeře.'],['fi_family','fi_ext']],
+    ['Pidän kirjoista.','Mám rád knihy.',['Mám ráda knihy.'],['fi_family','fi_loc']],
+    ['Mitä harrastat?','Jaké máš koníčky?',['Čemu se věnuješ?','Jaké máte koníčky?','Co děláš ve volném čase?'],['fi_family','fi_verbs']],
+    ['Viikonloppuna kävin uimassa.','O víkendu jsem byl plavat.',['O víkendu jsem byla plavat.','O víkendu jsem šel plavat.','O víkendu jsem šla plavat.','O víkendu jsem plaval.','O víkendu jsem plavala.'],['fi_family','fi_past']],
+    ['Me menemme huomenna mökille.','Zítra jedeme na chatu.',['Zítra pojedeme na chatu.','Jedeme zítra na chatu.','My zítra jedeme na chatu.'],['fi_family','fi_ext']]]},
+  {id:'u8',title:'Uutisissa',sub:'In the news',level:'B1',
+   note:`<p><b>Pasivum</b> je ve zprávách všude. Říká, co se děje, bez toho, kdo to dělá:</p>
+<ul><li>přítomné: <i>puhu<b>taan</b></i> = mluví se, <i>kirjoite<b>taan</b></i> = píše se</li><li>minulé: <i>avat<b>tiin</b></i> = bylo otevřeno, <i>siirret<b>tiin</b></i> = bylo přesunuto</li></ul>
+<p><b>viime vuonna</b> = loni, <b>ensi viikolla</b> = příští týden, <b>ensi viikolle</b> = na příští týden.</p>
+<p>Počasí: <i>sataa</i> = prší, <i>sataa lunta</i> = sněží.</p>`,
+   items:[
+    ['Suomessa puhutaan kahta kieltä.','Ve Finsku se mluví dvěma jazyky.',[],['fi_passive','fi_loc','fi_news']],
+    ['Uusi silta avattiin eilen.','Nový most byl včera otevřen.',['Nový most otevřeli včera.','Včera otevřeli nový most.','Nový most byl otevřen včera.','Včera byl otevřen nový most.'],['fi_passive','fi_news']],
+    ['Hinnat nousivat viime vuonna.','Ceny loni vzrostly.',['Ceny vzrostly loni.','Ceny vzrostly minulý rok.','Ceny v minulém roce vzrostly.','Loni ceny vzrostly.'],['fi_news','fi_past']],
+    ['Huomenna sataa lunta.','Zítra bude sněžit.',['Zítra sněží.','Zítra bude padat sníh.'],['fi_news']],
+    ['Lehdessä kirjoitetaan, että työttömyys laskee.','V novinách píšou, že nezaměstnanost klesá.',['V novinách se píše, že nezaměstnanost klesá.','V novinách píšou, že nezaměstnanost klesne.'],['fi_passive','fi_news']],
+    ['Kokous siirrettiin ensi viikolle.','Porada byla přesunuta na příští týden.',['Poradu přesunuli na příští týden.','Schůze byla přesunuta na příští týden.','Schůzku přesunuli na příští týden.'],['fi_passive','fi_work']]]}],
  gloss:{
   'hyvää':['dobré (partitiv)','hyvä','V pozdravech se používá partitiv.'],'huomenta':['ráno (partitiv)','huomen'],
   'mitä':['co (partitiv)','mikä'],'kuuluu':['je slyšet → „jak se máš“','kuulua'],'minä':['já','minä'],'olen':['jsem','olla','1. osoba j. č.'],
@@ -381,12 +427,34 @@ fi:{code:'fi',name:'Finnish',base:'cs',baseName:'Czech',tts:'fi',letters:['ä','
   'otatko':['vezmeš si?','ottaa','stupňování tt → t'],'jälkiruokaa':['dezert (partitiv)','jälkiruoka'],
   'hei':['ahoj','hei'],'kanakeittoa':['kuřecí polévku (partitiv)','kanakeitto','kana (kuře) + keitto (polévka)'],'siinä':['v tom','se','inesiv -ssä'],
   'kanaa':['kuře (partitiv)','kana'],'ja':['a','ja'],'perunaa':['brambory (partitiv)','peruna'],
-  'selvä':['jasně, dobře','selvä'],'ruokahalua':['chuť k jídlu (partitiv)','ruokahalu','Hyvää ruokahalua! = Dobrou chuť!']}},
+  'selvä':['jasně, dobře','selvä'],'ruokahalua':['chuť k jídlu (partitiv)','ruokahalu','Hyvää ruokahalua! = Dobrou chuť!'],
+  'maito':['mléko','maito'],'ostan':['koupím, kupuji','ostaa'],'leipää':['chleba (partitiv)','leipä'],'juustoa':['sýr (partitiv)','juusto'],
+  'tomaatit':['rajčata','tomaatti','plurál -t'],'maksavat':['stojí (oni)','maksaa','3. os. mn. č.'],'kiloa':['kila (partitiv po čísle)','kilo'],
+  'ole':['být (kmen po záporu)','olla','ei ole = není / nemám'],'teillä':['u vás → máte','te','adesiv: teillä on = máte'],
+  'gluteenitonta':['bezlepkový (partitiv)','gluteeniton'],'liian':['příliš, moc','liian'],'kallis':['drahý','kallis'],
+  'tomaatteja':['rajčata (partitiv pl.)','tomaatti'],'kuinka':['jak','kuinka','kuinka paljon = kolik'],'paljon':['hodně; kuinka paljon = kolik','paljon'],
+  'sinulla':['u tebe → máš','sinä','adesiv: sinulla on = máš'],'bonuskortti':['věrnostní karta','bonuskortti'],'tarvitsetko':['potřebuješ?','tarvita','-ko = otázka'],
+  'kassin':['tašku (akuzativ)','kassi'],'voinko':['můžu?','voida','-ko = otázka'],'tuolla':['tamhle','tuolla'],'oikealla':['vpravo','oikea','adesiv -lla'],
+  'kilo':['kilo','kilo'],'kuusi':['šest','kuusi'],
+  'lasta':['děti (partitiv po čísle)','lapsi','lapsi → lasta'],'veljeni':['můj bratr','veli','-ni = můj'],'asuu':['bydlí','asua'],
+  'tampereella':['v Tampere','Tampere','adesiv -lla (u některých měst)'],'pidän':['mám rád/a','pitää','pitää + -sta = mít rád; stupňování t → d'],
+  'kirjoista':['knihy (elativ pl.)','kirja','pitää + elativ -sta'],'harrastat':['děláš (jako koníček)','harrastaa'],'kävin':['byl/a jsem (někde)','käydä','minulý čas'],
+  'uimassa':['plavat','uida','käydä uimassa = zajít si zaplavat'],'me':['my','me'],'menemme':['jdeme, jedeme','mennä'],'huomenna':['zítra','huomenna'],
+  'mökille':['na chatu','mökki','alativ -lle, stupňování kk → k'],
+  'suomessa':['ve Finsku','Suomi','inesiv -ssa'],'puhutaan':['mluví se','puhua','pasivum'],'kahta':['dva (partitiv)','kaksi'],'kieltä':['jazyk (partitiv)','kieli'],
+  'uusi':['nový','uusi'],'silta':['most','silta'],'avattiin':['byl otevřen','avata','minulé pasivum'],'eilen':['včera','eilen'],
+  'hinnat':['ceny','hinta','plurál, stupňování nt → nn'],'nousivat':['vzrostly','nousta','minulý čas, 3. os. mn. č.'],'viime':['minulý','viime'],
+  'vuonna':['v roce','vuosi','viime vuonna = loni'],'sataa':['prší; padá','sataa','sataa lunta = sněží'],'lunta':['sníh (partitiv)','lumi'],
+  'lehdessä':['v novinách','lehti','inesiv, stupňování ht → hd'],'kirjoitetaan':['píše se','kirjoittaa','pasivum'],'että':['že','että'],
+  'työttömyys':['nezaměstnanost','työttömyys'],'laskee':['klesá','laskea'],'siirrettiin':['byl přesunut','siirtää','minulé pasivum'],
+  'ensi':['příští','ensi'],'viikolle':['na týden','viikko','alativ -lle, stupňování kk → k']}},
 
 de:{code:'de',name:'German',base:'en',baseName:'English',tts:'de',letters:['ä','ö','ü','ß'],mode:'refresher',
  topics:[
   T('de_greet','Everyday phrases','A1','social',[],['smalltalk']),
   T('de_family','Family & home','A1','social',[],['family']),
+  T('de_shop','Shopping','A1','travel',['de_art'],['shopping']),
+  T('de_free','Hobbies & weekends','A2','social',['de_perf'],['hobbies','family']),
   T('de_food','Food & ordering','A1','travel',[],['cafe']),
   T('de_art','Articles & gender','A1','nouns',[],[]),
   T('de_modal','Modal verbs','A1','verbs',[],[]),
@@ -446,7 +514,43 @@ de:{code:'de',name:'German',base:'en',baseName:'English',tts:'de',letters:['ä',
     ['Das Gebäude wurde 1990 gebaut.','The building was built in 1990.',[],['de_pass']],
     ['Wenn ich mehr Zeit hätte, würde ich mehr lesen.','If I had more time, I would read more.',[],['de_kon','de_sub']],
     ['Laut der Studie steigen die Preise.','According to the study, prices are rising.',['According to the study, the prices are rising.','According to the study, prices are going up.'],['de_news','de_case']],
-    ['Es wird erwartet, dass die Inflation sinkt.','Inflation is expected to fall.',['It is expected that inflation will fall.','It is expected that inflation falls.','Inflation is expected to drop.','It is expected that inflation will drop.'],['de_pass','de_news','de_sub']]]}],
+    ['Es wird erwartet, dass die Inflation sinkt.','Inflation is expected to fall.',['It is expected that inflation will fall.','It is expected that inflation falls.','Inflation is expected to drop.','It is expected that inflation will drop.'],['de_pass','de_news','de_sub']]]},
+  {id:'u5',title:'Einkaufen',sub:'Shopping',level:'A1',
+   note:`<ul><li><b>Was kostet…?</b> = How much is…? <b>Ich suche…</b> = I'm looking for…</li>
+<li><b>Accusative</b> after suchen and nehmen: <i>ich suche <b>einen</b> Mantel</i>, <i>ich nehme <b>die</b> Jacke</i>.</li>
+<li><b>Adjective after der/die/das</b> ends in <b>-e</b> (singular, nominative or feminine/neuter accusative): <i>die blau<b>e</b> Jacke</i>.</li>
+<li><b>zu klein / zu groß</b> + dative person: <i>Die Schuhe sind <b>mir</b> zu klein.</i></li></ul>`,
+   items:[
+    ['Was kostet das?','How much is that?',['How much does that cost?','What does that cost?','How much is this?','How much does this cost?'],['de_shop']],
+    ['Ich suche einen Wintermantel.','I am looking for a winter coat.',[],['de_shop','de_case']],
+    ['Haben Sie das in Größe M?','Do you have this in size M?',['Do you have that in size M?','Have you got this in size M?','Have you got that in size M?','Do you have it in size M?'],['de_shop']],
+    ['Die Schuhe sind mir zu klein.','The shoes are too small for me.',[],['de_shop','de_case']],
+    ['Ich nehme die blaue Jacke.','I will take the blue jacket.',['I am taking the blue jacket.','I take the blue jacket.'],['de_shop','de_case']],
+    ['Kann ich mit Karte zahlen?','Can I pay by card?',['Can I pay with a card?','Can I pay with card?','May I pay by card?'],['de_shop','de_modal']]]},
+  {id:'u6',title:'Freizeit',sub:'Hobbies & weekends',level:'A2',
+   note:`<ul><li><b>gern</b> + verb = like doing: <i>Ich gehe <b>gern</b> wandern.</i></li>
+<li><b>Lust haben</b>, etwas zu tun = feel like doing something: <i>Hast du Lust, ins Kino <b>zu</b> gehen?</i></li>
+<li><b>Separable verbs</b> split in the present: <i>an|rufen → Ich <b>rufe</b> dich morgen <b>an</b>.</i> In the Perfekt: an<b>ge</b>schaut.</li>
+<li><b>auf dem Land</b> = in the countryside (auf + dative for a location).</li></ul>`,
+   items:[
+    ['Am Wochenende gehe ich gern wandern.','At the weekend I like to go hiking.',['On the weekend I like to go hiking.','I like going hiking at the weekend.','I like to go hiking at the weekend.','I like to go hiking on the weekend.','I like going hiking on the weekend.','On weekends I like to go hiking.'],['de_free']],
+    ['Meine Schwester spielt Klavier.','My sister plays the piano.',['My sister plays piano.'],['de_family','de_free']],
+    ['Wir haben uns einen Film angeschaut.','We watched a film.',['We watched a movie.','We have watched a film.','We have watched a movie.'],['de_free','de_perf','de_sep']],
+    ['Hast du Lust, ins Kino zu gehen?','Do you feel like going to the cinema?',['Would you like to go to the cinema?','Do you want to go to the cinema?','Do you fancy going to the cinema?','Do you feel like going to the movies?','Do you want to go to the movies?'],['de_free']],
+    ['Ich rufe dich morgen an.','I will call you tomorrow.',['I am calling you tomorrow.','I call you tomorrow.','I will ring you tomorrow.'],['de_sep','de_free']],
+    ['Meine Eltern wohnen auf dem Land.','My parents live in the country.',['My parents live in the countryside.'],['de_family','de_case']]]},
+  {id:'u7',title:'Präsentieren',sub:'Giving a presentation',level:'B1',
+   note:`<ul><li><b>Ich möchte Ihnen … vorstellen</b> = I'd like to present … to you. The separable verb stays whole at the end after möchte.</li>
+<li><b>Präteritum</b> is normal in written reports and slides: <i>die Kosten <b>stiegen</b></i>.</li>
+<li><b>Relative clauses</b>: <i>Die Daten, <b>die</b> Sie hier sehen, …</i> The verb goes last.</li>
+<li><b>Gibt es noch Fragen?</b> is the usual way to open questions.</li></ul>`,
+   items:[
+    ['Ich möchte Ihnen unser neues Projekt vorstellen.','I would like to present our new project to you.',['I would like to introduce our new project to you.','I would like to present our new project.','I would like to introduce our new project.'],['de_work','de_sep','de_case']],
+    ['Auf dieser Folie sehen Sie die Ergebnisse.','On this slide you can see the results.',['On this slide you see the results.','You can see the results on this slide.','You see the results on this slide.'],['de_work','de_case']],
+    ['Die Daten, die Sie hier sehen, sind vom letzten Jahr.','The data that you see here is from last year.',['The data you see here is from last year.','The data that you see here are from last year.','The data you see here are from last year.'],['de_rel','de_work']],
+    ['Letztes Jahr stiegen die Kosten um zehn Prozent.','Last year costs rose by ten percent.',['Last year the costs rose by ten percent.','Costs rose by ten percent last year.','Last year costs went up by ten percent.','Last year costs rose by ten per cent.'],['de_prat','de_work']],
+    ['Gibt es noch Fragen?','Are there any more questions?',['Are there any other questions?','Any more questions?','Are there any questions?','Are there still questions?'],['de_work']],
+    ['Wenn Sie Fragen haben, schreiben Sie mir eine E-Mail.','If you have questions, write me an email.',['If you have any questions, write me an email.','If you have questions, send me an email.','If you have any questions, send me an email.','If you have questions, write me an e-mail.'],['de_sub','de_email']]]}],
  gloss:{
   'ich':['I','ich'],'hätte':['would have (hätte gern = would like)','haben','Konjunktiv II'],'gern':['gladly','gern'],'einen':['a (masculine, accusative)','ein'],
   'kaffee':['coffee','der Kaffee'],'wo':['where','wo'],'ist':['is','sein'],'der':['the (masculine)','der'],'bahnhof':['train station','der Bahnhof'],
@@ -468,7 +572,25 @@ de:{code:'de',name:'German',base:'en',baseName:'English',tts:'de',letters:['ä',
   'wurde':['was (passive)','werden','Präteritum'],'gebaut':['built','bauen','Partizip II'],'wenn':['if, when','wenn','sends the verb to the end'],'mehr':['more','mehr'],
   'zeit':['time','die Zeit'],'würde':['would','werden','Konjunktiv II'],'lesen':['read','lesen'],'laut':['according to','laut','+ dative'],'studie':['study','die Studie'],
   'steigen':['rise','steigen'],'preise':['prices','der Preis, pl. Preise'],'es':['it','es'],'wird':['is (passive)','werden'],'erwartet':['expected','erwarten','Partizip II'],
-  'inflation':['inflation','die Inflation'],'sinkt':['falls','sinken']}},
+  'inflation':['inflation','die Inflation'],'sinkt':['falls','sinken'],
+  'was':['what','was'],'kostet':['costs','kosten'],'in':['in','in'],'größe':['size','die Größe'],'m':['M (size)','M'],'suche':['am looking for','suchen'],
+  'wintermantel':['winter coat','der Wintermantel'],'mit':['with','mit','+ dative'],'karte':['card','die Karte'],'zahlen':['pay','zahlen'],
+  'schuhe':['shoes','der Schuh, pl. Schuhe'],'klein':['small','klein'],'nehme':['take','nehmen'],'blaue':['blue','blau','ending -e after die'],
+  'jacke':['jacket','die Jacke'],'sind':['are; auxiliary for movement verbs','sein'],'zu':['too; to (before an infinitive)','zu'],
+  'um':['at (time); by (amount)','um'],
+  'am':['on the, at the','an + dem'],'wochenende':['weekend','das Wochenende'],'gehe':['go','gehen'],'gehen':['go','gehen'],'wandern':['hike','wandern'],
+  'meine':['my (feminine, plural)','mein'],'schwester':['sister','die Schwester'],'spielt':['plays','spielen'],'klavier':['piano','das Klavier'],
+  'uns':['us; ourselves','wir'],'angeschaut':['watched','anschauen','separable: an-ge-schaut'],'lust':['desire → Lust haben = feel like','die Lust'],
+  'ins':['into the','in + das'],'kino':['cinema','das Kino'],'rufe':['call','anrufen','separable: ich rufe … an'],'an':['(prefix of anrufen, at the end)','anrufen'],
+  'dich':['you (accusative)','du'],'morgen':['tomorrow','morgen'],'eltern':['parents','die Eltern (pl.)'],'wohnen':['live','wohnen'],
+  'auf':['on','auf'],'dem':['the (dative)','der'],'land':['country, countryside','das Land'],
+  'möchte':['would like','mögen','Konjunktiv II of mögen'],'ihnen':['you (formal, dative)','Sie'],'unser':['our','unser'],'neues':['new (neuter)','neu'],
+  'vorstellen':['present, introduce','vorstellen','separable verb, whole after a modal'],'dieser':['this (dative, feminine)','dieser'],'folie':['slide','die Folie'],
+  'sehen':['see','sehen'],'ergebnisse':['results','das Ergebnis, pl. Ergebnisse'],'daten':['data','die Daten (pl.)'],'hier':['here','hier'],
+  'vom':['from the','von + dem'],'letzten':['last (dative)','letzt'],'jahr':['year','das Jahr'],'letztes':['last','letzt'],
+  'stiegen':['rose','steigen','Präteritum, plural'],'kosten':['costs','die Kosten (pl.)'],'zehn':['ten','zehn'],'prozent':['percent','das Prozent'],
+  'gibt':['gives → es gibt = there is / are','geben'],'noch':['still; more','noch'],'fragen':['questions','die Frage, pl. Fragen'],
+  'schreiben':['write','schreiben'],'eine':['a (feminine)','ein'],'e-mail':['email','die E-Mail']}},
 
 fr:{code:'fr',name:'French',base:'en',baseName:'English',tts:'fr',letters:['é','è','ê','à','â','ç','î','ô','û','ù','ë','ï','œ'],mode:'basics',
  topics:[
@@ -482,6 +604,7 @@ fr:{code:'fr',name:'French',base:'en',baseName:'English',tts:'fr',letters:['é',
   T('fr_travel','Transport & directions','A1','travel',['fr_art'],['transport','directions']),
   T('fr_futp','Near future (aller + infinitive)','A2','verbs',['fr_pres'],['transport']),
   T('fr_pc','Passé composé','A2','verbs',['fr_pres'],['smalltalk']),
+  T('fr_free','Free time & weekends','A2','social',['fr_pc'],['hobbies','family']),
   T('fr_cond','Polite conditional','A2','verbs',['fr_pres'],['cafe','email']),
   T('fr_imp','Imparfait','B1','verbs',['fr_pc'],['smalltalk']),
   T('fr_subj','Subjonctif (il faut que…)','B1','verbs',['fr_pres'],['meetings']),
@@ -528,7 +651,43 @@ fr:{code:'fr',name:'French',base:'en',baseName:'English',tts:'fr',letters:['é',
     ['Tu as vu les nouvelles ce matin ?','Did you see the news this morning?',['Have you seen the news this morning?'],['fr_media','fr_pc']],
     ['Je pense que c\'est une bonne idée.','I think it is a good idea.',['I think that it is a good idea.'],['fr_media','fr_greet']],
     ['On y va ce week-end ?','Shall we go there this weekend?',['Are we going there this weekend?','Should we go there this weekend?'],['fr_pron','fr_greet']],
-    ['J\'en ai entendu parler.','I have heard about it.',['I heard about it.'],['fr_pron','fr_pc','fr_media']]]}],
+    ['J\'en ai entendu parler.','I have heard about it.',['I heard about it.'],['fr_pron','fr_pc','fr_media']]]},
+  {id:'u5',title:'Faire les courses',sub:'Shopping',level:'A1',
+   note:`<ul><li>After a quantity, use <b>de</b>: <i>un kilo <b>de</b> pommes</i>.</li>
+<li><b>Partitive articles</b> for "some": <b>du</b> (m), <b>de la</b> (f), <b>des</b> (pl): <i><b>du</b> lait</i>.</li>
+<li><b>Il me faut…</b> = I need… (literally "it is necessary to me").</li>
+<li><b>le / la</b> before a vowel becomes <b>l'</b>: <i>Vous <b>l'</b>avez en bleu ?</i></li></ul>`,
+   items:[
+    ['Je cherche une boulangerie.','I am looking for a bakery.',[],['fr_shop','fr_art']],
+    ['Je voudrais un kilo de pommes.','I would like a kilo of apples.',[],['fr_shop','fr_cond']],
+    ["Vous l'avez en bleu ?",'Do you have it in blue?',['Have you got it in blue?'],['fr_shop','fr_quest']],
+    ["C'est trop cher.",'It is too expensive.',['That is too expensive.','This is too expensive.'],['fr_shop']],
+    ['Je peux payer par carte ?','Can I pay by card?',['Can I pay with a card?','May I pay by card?'],['fr_shop','fr_quest']],
+    ['Il me faut aussi du lait.','I also need some milk.',['I also need milk.','I need some milk too.','I need milk too.','I need some milk as well.','I need milk as well.'],['fr_shop','fr_art']]]},
+  {id:'u6',title:'Le week-end',sub:'Free time',level:'A2',
+   note:`<ul><li><b>jouer au</b> + sport: <i>jouer <b>au</b> tennis</i> (à + le = au).</li>
+<li><b>Passé composé with être</b> for aller, venir, partir…: <i>je <b>suis allé</b></i> (a woman writes <i>allée</i>).</li>
+<li><b>Near future</b>: <i>nous <b>allons voir</b> un film</i>.</li>
+<li>Spoken questions often keep normal word order: <i>Tu fais quoi dimanche ?</i></li></ul>`,
+   items:[
+    ["Samedi, j'ai joué au tennis.",'On Saturday I played tennis.',['I played tennis on Saturday.','Saturday I played tennis.'],['fr_free','fr_pc']],
+    ['Ma sœur aime lire.','My sister likes to read.',['My sister likes reading.','My sister loves reading.','My sister loves to read.'],['fr_free']],
+    ['Nous allons voir un film ce soir.','We are going to see a film tonight.',['We are going to see a movie tonight.','We are going to see a film this evening.','We are going to see a movie this evening.','We will see a film tonight.'],['fr_futp','fr_free']],
+    ['Tu fais quoi dimanche ?','What are you doing on Sunday?',['What are you doing Sunday?','What are you up to on Sunday?'],['fr_quest','fr_free']],
+    ['Je suis allé à la plage avec des amis.','I went to the beach with friends.',['I went to the beach with some friends.','I have been to the beach with friends.'],['fr_pc','fr_free']],
+    ['Mes parents habitent à la campagne.','My parents live in the countryside.',['My parents live in the country.'],['fr_free','fr_art']]]},
+  {id:'u7',title:'En réunion',sub:'In a meeting',level:'B1',
+   note:`<ul><li><b>Il faut que</b> + subjonctif: <i>il faut que nous <b>finissions</b></i>.</li>
+<li><b>J'aimerais…</b> and <b>Pourriez-vous…?</b> are the polite conditional.</li>
+<li><b>en</b> replaces <i>de</i> + thing: <i>reparler <b>de ça</b> → <b>en</b> reparler</i>.</li>
+<li><b>être d'accord</b> = agree. <i>Je ne suis pas d'accord.</i></li></ul>`,
+   items:[
+    ["Je propose qu'on commence.",'I suggest that we start.',['I suggest we start.','I suggest we begin.','I suggest that we begin.'],['fr_work','fr_subj']],
+    ['Il faut que nous finissions avant midi.','We have to finish before noon.',['We need to finish before noon.','We must finish before noon.'],['fr_subj','fr_work']],
+    ["Pourriez-vous répéter, s'il vous plaît ?",'Could you repeat that, please?',['Could you repeat, please?','Could you please repeat that?','Could you please repeat?'],['fr_cond','fr_work']],
+    ["Je ne suis pas d'accord.",'I do not agree.',['I disagree.'],['fr_neg','fr_work']],
+    ['On en reparlera la semaine prochaine.','We will talk about it again next week.',['We will discuss it again next week.','We will talk about it next week.'],['fr_pron','fr_work']],
+    ["J'aimerais ajouter une chose.",'I would like to add one thing.',['I would like to add something.'],['fr_cond','fr_work']]]}],
  gloss:{
   'je':['I','je'],'voudrais':['would like','vouloir','conditional, polite'],'un':['a (masculine)','un'],'café':['coffee','le café'],
   "s'il":['if it → s\'il vous plaît = please','si + il'],'vous':['you (formal or plural)','vous'],'plaît':['pleases','plaire'],
@@ -548,7 +707,21 @@ fr:{code:'fr',name:'French',base:'en',baseName:'English',tts:'fr',letters:['é',
   'vu':['seen','voir','participle'],'les':['the (plural)','les'],'nouvelles':['news','les nouvelles (f. pl.)'],'ce':['this','ce'],'matin':['morning','le matin'],
   'pense':['think','penser'],'bonne':['good (feminine)','bon'],'idée':['idea','l\'idée (f.)'],'on':['we (informal); one','on'],'y':['there (pronoun)','y'],
   'va':['go','aller'],'week-end':['weekend','le week-end'],"j'en":['I … of it','je + en'],'ai':['have (auxiliary)','avoir'],
-  'entendu':['heard','entendre','entendre parler de = hear about']}}};
+  'entendu':['heard','entendre','entendre parler de = hear about'],
+  'cherche':['look for','chercher'],'boulangerie':['bakery','la boulangerie (f.)'],'kilo':['kilo','le kilo'],'pommes':['apples','la pomme (f.)'],
+  "l'avez":['have it','le + avoir'],'bleu':['blue','bleu'],'trop':['too','trop'],'cher':['expensive','cher'],'peux':['can','pouvoir'],
+  'payer':['pay','payer'],'par':['by','par'],'carte':['card','la carte (f.)'],'me':['me, to me','me','il me faut = I need'],'aussi':['also','aussi'],
+  'du':['some (masculine)','de + le'],'lait':['milk','le lait'],
+  'samedi':['Saturday','samedi'],"j'ai":['I have','je + avoir'],'joué':['played','jouer','jouer au + sport'],'au':['to the, at the','à + le'],
+  'tennis':['tennis','le tennis'],'ma':['my (feminine)','mon'],'sœur':['sister','la sœur (f.)'],'aime':['likes, loves','aimer'],'lire':['read','lire'],
+  'allons':['go → near future','aller'],'voir':['see','voir'],'film':['film','le film'],'fais':['do','faire'],'quoi':['what','quoi'],
+  'dimanche':['Sunday','dimanche'],'suis':['am; auxiliary for movement verbs','être'],'allé':['gone','aller','passé composé with être'],
+  'plage':['beach','la plage (f.)'],'avec':['with','avec'],'des':['some (plural)','des'],'amis':['friends',"l'ami"],'mes':['my (plural)','mon'],
+  'parents':['parents','les parents'],'habitent':['live','habiter'],'campagne':['countryside','la campagne (f.)'],
+  'propose':['suggest','proposer'],'commence':['start','commencer','subjonctif, same form as the present here'],'finissions':['finish','finir','subjonctif, nous'],
+  'avant':['before','avant'],'midi':['noon','midi'],'répéter':['repeat','répéter'],"d'accord":["agreed → être d'accord = agree","d'accord"],
+  'reparlera':['will talk again','reparler','futur simple'],'semaine':['week','la semaine (f.)'],'prochaine':['next','prochain'],
+  "j'aimerais":['I would like','aimer','conditional'],'ajouter':['add','ajouter'],'chose':['thing','la chose (f.)']}}};
 
 /* index content */
 for(const c of Object.values(COURSES)){
@@ -561,7 +734,14 @@ for(const c of Object.values(COURSES)){
 }
 /* Fill-the-gap data per sentence: [word in the sentence (first case-sensitive match), base form, grammar hint, 3 wrong forms]. */
 const GAPS={
- fi:{'Minä olen opiskelija.':['olen','olla','já (1. os.)',['olet','on','olemme']],
+ fi:{'Ostan leipää ja juustoa.':['leipää','leipä','partitiv (nějaký chleba)',['leipä','leivän','leipään']],
+  'Paljonko tomaatit maksavat?':['maksavat','maksaa','3. os. mn. č.',['maksaa','maksan','maksat']],
+  'Minulla on kaksi lasta.':['lasta','lapsi','partitiv po čísle',['lapsi','lapset','lapsen']],
+  'Pidän kirjoista.':['kirjoista','kirja','pitää + -sta',['kirjat','kirjoja','kirjoissa']],
+  'Me menemme huomenna mökille.':['mökille','mökki','kam? -lle',['mökillä','mökiltä','mökkille']],
+  'Suomessa puhutaan kahta kieltä.':['puhutaan','puhua','pasivum (mluví se)',['puhuu','puhumme','puhun']],
+  'Uusi silta avattiin eilen.':['avattiin','avata','minulé pasivum',['avataan','avaa','avasin']],
+  'Minä olen opiskelija.':['olen','olla','já (1. os.)',['olet','on','olemme']],
   'Puhutko englantia?':['englantia','englanti','partitiv po puhua',['englanti','englannin','englantiin']],
   'En puhu suomea hyvin.':['puhu','puhua','zápor: en + kmen',['puhun','puhut','puhuu']],
   'Haluaisin teetä.':['teetä','tee','partitiv',['tee','teen','teehen']],
@@ -580,7 +760,13 @@ const GAPS={
   'Tässä on pähkinöitä.':['pähkinöitä','pähkinä','partitiv plurálu',['pähkinä','pähkinät','pähkinän']],
   'Riisiä, kiitos.':['Riisiä','riisi','partitiv',['Riisi','Riisin','Riisiin']],
   'Kuuluuko kahvi hintaan?':['hintaan','hinta','kam? -Vn (kuulua hintaan)',['hinnassa','hinnasta','hinta']]},
- de:{'Ich hätte gern einen Kaffee.':['einen','ein','accusative, masculine',['ein','einem','eines']],
+ de:{'Ich suche einen Wintermantel.':['einen','ein','accusative, masculine',['ein','einem','eine']],
+  'Ich nehme die blaue Jacke.':['blaue','blau','adjective after die, feminine',['blauen','blauer','blau']],
+  'Wir haben uns einen Film angeschaut.':['angeschaut','anschauen','Partizip II, separable verb',['geanschaut','anschaut','anschaute']],
+  'Meine Eltern wohnen auf dem Land.':['dem','das Land','auf + dative (location), neuter',['das','den','der']],
+  'Die Daten, die Sie hier sehen, sind vom letzten Jahr.':['die','die Daten','relative pronoun, plural',['der','das','den']],
+  'Letztes Jahr stiegen die Kosten um zehn Prozent.':['stiegen','steigen','Präteritum, plural',['steigen','stieg','gestiegen']],
+  'Ich hätte gern einen Kaffee.':['einen','ein','accusative, masculine',['ein','einem','eines']],
   'Wo ist der Bahnhof?':['der','der Bahnhof','nominative, masculine',['die','das','den']],
   'Ich kann heute nicht kommen.':['kann','können','modal verb, ich',['kannst','könne','konnte']],
   'Wir haben zwei Kinder.':['Kinder','das Kind','plural',['Kinds','Kindern','Kinde']],
@@ -598,7 +784,12 @@ const GAPS={
   'Wenn ich mehr Zeit hätte, würde ich mehr lesen.':['hätte','haben','Konjunktiv II',['hatte','habe','hat']],
   'Laut der Studie steigen die Preise.':['der','die Studie','laut + dative, feminine',['die','den','des']],
   'Es wird erwartet, dass die Inflation sinkt.':['sinkt','sinken','verb last after dass',['sinken','sank','gesunken']]},
- fr:{'Je voudrais un café, s\'il vous plaît.':['voudrais','vouloir','conditional, je',['veux','voudrait','voulais']],
+ fr:{'Je voudrais un kilo de pommes.':['de','de','after a quantity',['des','du','les']],
+  'Il me faut aussi du lait.':['du','du','partitive article, masculine',['de la','des','le']],
+  "Samedi, j'ai joué au tennis.":['au','au','jouer à + le (sport)',['du','le','à le']],
+  'Je suis allé à la plage avec des amis.':['suis','être','passé composé with être',['ai','es','est']],
+  'Il faut que nous finissions avant midi.':['finissions','finir','subjonctif, nous',['finissons','finir','finirons']],
+  'Je voudrais un café, s\'il vous plaît.':['voudrais','vouloir','conditional, je',['veux','voudrait','voulais']],
   'Vous avez une table pour deux ?':['une','un','article, feminine noun',['un','la','des']],
   'Je ne mange pas de viande.':['de','de','article after a negation',['la','du','des']],
   'Je vais prendre le train de huit heures.':['vais','aller','near future, je',['va','vas','allez']],
@@ -1051,7 +1242,7 @@ function viewMore(){
     <div class="notes-list">${notes.length?notes.map(n=>`<div class="note-item"><span class="small muted">${esc(n.screen||'')} · ${esc((COURSES[n.course]||{}).name||'')} · ${new Date(n.at).toLocaleString()}</span><span>${esc(n.text)}</span><button class="btn small ghost" style="align-self:flex-start" data-act="del-note" data-id="${esc(n.id)}">Delete</button></div>`).join(''):'<p class="muted small">No notes yet.</p>'}</div></section>
    <section class="panel"><h2>What this prototype covers</h2>
     <div class="cov">${COVERAGE.map(([f,s,n])=>`<div><span>${f}</span>${n?`<p class="small muted">${n}</p>`:''}</div><span class="status ${s}">${s==='in'?'Try it':s==='mock'?'Simulated':'Not yet'}</span>`).join('')}</div>
-    <p class="small muted">Progress lives in this browser only. The content is a small sample of about 20–25 sentences per language.</p></section></div>`;
+    <p class="small muted">Progress lives in this browser only. The content is a sample: 7–8 units and about 40–55 sentences per language.</p></section></div>`;
 }
 
 /* ============================== SHEETS ============================== */
