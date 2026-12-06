@@ -139,6 +139,9 @@ nav.tabs a[aria-current="page"]{color:var(--accent)}
 .result{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .result.ok{background:var(--ok-soft)} .result.ok h2{color:var(--ok)}
 .result.bad{background:var(--bad-soft)} .result.bad h2{color:var(--bad)}
+.dw{color:var(--bad);text-decoration-thickness:2px} .dm{display:inline-block;min-width:1.6em;border-bottom:2px solid var(--bad);color:transparent}
+.fixhint{border-left:3px solid var(--bad);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:4px}
+.fixhint .yours{font-size:1.1rem}
 .result.almost{background:var(--warn-soft)} .result.almost h2{color:var(--warn)}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{text-align:left;border:1.5px solid var(--line);border-bottom-width:3px;background:var(--surface);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:1.02rem;color:var(--ink)}
@@ -1049,6 +1052,16 @@ const UI_CS={
  'Not yet. Start the lessons. What you got right already counts.':'Zatím ne. Začni lekcemi. Správné odpovědi se už počítají.',
  'With the AI model connected, this becomes a real conversation where the staff react to what you say.':'S připojeným AI modelem se z toho stane skutečný rozhovor, kde obsluha reaguje na to, co řekneš.',
  'Practise weakest':'Procvičit nejslabší',
+ 'Correct it':'Oprav to','Pick again. The crossed-out option is not it.':'Vyber znovu. Přeškrtnutá možnost to není.',
+ 'Red words don’t fit, a red line is a missing word. Fix your answer and check again.':'Červená slova nesedí, červená čára je chybějící slovo. Oprav odpověď a zkontroluj ji znovu.',
+ 'Now from memory':'Teď zpaměti','The answer is hidden. Type it the way you just saw it.':'Odpověď je skrytá. Napiš ji zpaměti.',
+ 'The answer is hidden. Build it the way you just saw it.':'Odpověď je skrytá. Slož ji zpaměti.','Show the answer':'Ukázat odpověď',
+ 'Try again, or show the answer.':'Zkus to znovu, nebo si ukaž odpověď.','Try again':'Zkusit znovu','Fixed':'Opraveno','Still not quite':'Pořád ne tak docela',
+ 'Only your first try counts. The sentence comes back later in this session.':'Počítá se jen první pokus. Věta se ještě vrátí později v tomto cvičení.',
+ 'Type it myself':'Napíšu to','Build it myself':'Složím to','Correct it again':'Opravit znovu',
+ 'Correct mistakes right away':'Opravovat chyby hned',
+ 'After a miss in a lesson or review, fix your own answer before moving on. Wrong words are marked; only your first try counts. Not in test-outs and quick checks.':'Po chybě v lekci nebo opakování si odpověď hned opravíš, než půjdeš dál. Chybná slova jsou označená; počítá se jen první pokus. Netýká se testů a rychlých kontrol.',
+ 'Correct a mistake straight away: your answer comes back with the wrong words marked':'Oprava chyby hned: odpověď se vrátí s označenými chybnými slovy',
  /* toasts */
  'Nothing to practise here right now.':'Tady teď není co procvičovat.','Example progress loaded.':'Ukázkový pokrok načten.','Progress erased. Situations and settings are kept.':'Pokrok smazán. Situace a nastavení zůstávají.',
  'Note saved.':'Poznámka uložena.','Notes copied. Paste them into the chat.':'Poznámky zkopírovány. Vlož je do chatu.','Could not copy. Select the notes and copy them by hand.':'Kopírování selhalo. Označ poznámky a zkopíruj je ručně.',
@@ -1451,7 +1464,7 @@ const COVERAGE=[
  ['Three courses, each with its own base language (Finnish from Czech)','in'],['Interface in the course’s base language (Czech for Finnish)','in'],['Lesson path ordered by your situations','in'],
  ['Custom situations','mock','Saved, but no content is written for them yet'],['Knowledge map: graph and level grid, mastery colours, situation overlay, tap to practise, history','in'],
  ['Words: vocabulary overview with search, status filter and practice (Map → Words)','in'],['Map layout and design','mock','Being redesigned after design research; this is a placeholder'],
- ['Today: choose a new lesson or a repetition lesson','in'],['Unit overview: the ⓘ on a unit card lists its grammar, words and sentences','in'],['Respond: hear what someone says, pick or type your answer (Finnish buffet unit)','in'],['Practise the visit: scripted run-through of a whole visit as a chat (Finnish buffet unit)','in'],['Conversation practice per situation area (role-play with the AI model)','later','Phase 3; shown on the path, locked'],['Situation described in your own words','mock','Saved; in the real app I write the content from it'],['“I don’t know” in every exercise','in'],
+ ['Today: choose a new lesson or a repetition lesson','in'],['Unit overview: the ⓘ on a unit card lists its grammar, words and sentences','in'],['Respond: hear what someone says, pick or type your answer (Finnish buffet unit)','in'],['Practise the visit: scripted run-through of a whole visit as a chat (Finnish buffet unit)','in'],['Conversation practice per situation area (role-play with the AI model)','later','Phase 3; shown on the path, locked'],['Situation described in your own words','mock','Saved; in the real app I write the content from it'],['“I don’t know” in every exercise','in'],['Correct a mistake straight away: your answer comes back with the wrong words marked','in'],
  ['Typed translation in both directions, word tiles, dictation','in'],['New sentence card, word matching, pick the meaning, listen & choose, fill the gap','in'],['Word flashcards with self-rating; “Word cards” review','in'],['Exercise type chosen by how strong each sentence is; quick checks and test-outs typed only','in'],['Per-course exercise settings (Settings)','in'],['Speaking: shadowing, say the translation','later','Phase 2, opt-in sessions'],['Free writing checked by AI','later','Phase 3'],
  ['Letter bar and lenient mode; accents ignored in Czech answers','in'],['Tap a word for its meaning and base form','in'],['Grammar note per unit','in'],
  ['Test out of a unit (Finnish, French)','in'],['German refresher with quick checks','in'],['Spaced review','mock','Simplified FSRS-like scheduler. The real app uses ts-fsrs.'],
@@ -1465,6 +1478,8 @@ function viewMore(){
    <section class="panel"><h2>${c.name}</h2>
     <div class="setting"><div><b>Lenient accents</b><p class="small muted">A missing accent in a ${c.name} answer counts as almost right, and the correct spelling is shown.</p></div>
       <button class="switch" role="switch" aria-label="Lenient accents" aria-checked="${prefs(c).lenient}" data-act="lenient"></button></div>
+    <div class="setting"><div><b>Correct mistakes right away</b><p class="small muted">After a miss in a lesson or review, fix your own answer before moving on. Wrong words are marked; only your first try counts. Not in test-outs and quick checks.</p></div>
+      <button class="switch" role="switch" aria-label="Correct mistakes right away" aria-checked="${prefs(c).fix}" data-act="fix-pref"></button></div>
     <div class="setting"><div><b>Letter bar</b><p class="small muted">Shown above the keyboard when you answer in ${c.name}.</p></div><div class="letters">${c.letters.map(l=>`<button tabindex="-1" aria-hidden="true">${l}</button>`).join('')}</div></div>
     <div class="setting"><div><b>Voice</b><p class="small muted">${v?`Browser voice: ${esc(v.name)}`:ttsCap?'No browser voice. Using the Claude voice for this prototype.':'No '+c.name+' voice found in this browser.'}</p></div><button class="btn small" data-act="test-voice">Test voice</button></div>
     <div class="setting" style="flex-direction:column;align-items:stretch"><div><b>Exercise types</b><p class="small muted">Switch off types you don't want in ${c.name} lessons and reviews. Typed translation and dictation are always on.</p></div>
@@ -1545,7 +1560,7 @@ function startSession(o){S={i:0,done:[],input:'',picked:[],res:null,phase:o.intr
   prepExercise();$('#session').hidden=false;document.body.style.overflow='hidden';renderSession();
   if(S.phase==='ask') autoPlay();}
 function endSession(){S=null;$('#session').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){} render();}
-function prepExercise(){const ex=S.queue[S.i]; if(!ex) return; S.input='';S.picked=[];S.res=null;S.opts=null;S.flip=false;
+function prepExercise(){const ex=S.queue[S.i]; if(!ex) return; S.input='';S.picked=[];S.res=null;S.opts=null;S.flip=false;S.fix=null;S.fixRes=null;S.revealed=false;S.awaitFix=false;
   const c=C(),it=ex.id?c.items[ex.id]:null;
   if(ex.kind==='tiles'){const toks=tileTokens(it.t),low=new Set(toks.map(t=>t.toLowerCase()));
     const pool=shuffle(Object.values(c.items).filter(x=>x.id!==it.id).flatMap(x=>tileTokens(x.t)).filter(w=>!low.has(w.toLowerCase())));
@@ -1565,8 +1580,27 @@ function prepExercise(){const ex=S.queue[S.i]; if(!ex) return; S.input='';S.pick
 const EX_TYPES=[['match','Word matching','new words at the start of a lesson'],['tiles','Word tiles','build the sentence from tiles'],
   ['pick','Pick the meaning','choose the translation of a sentence'],['lchoose','Listen & choose','hear a sentence, choose its meaning'],
   ['gap','Fill the gap','one grammar form in a sentence']];
-function prefs(c){const p=state.prefs[c.code]||(state.prefs[c.code]={lenient:false});if(!p.off)p.off=[];if(p.fade===undefined)p.fade='';return p;}
+function prefs(c){const p=state.prefs[c.code]||(state.prefs[c.code]={lenient:false});if(!p.off)p.off=[];if(p.fade===undefined)p.fade='';if(p.fix===undefined)p.fix=true;return p;}
 function typeOn(c,k){return !prefs(c).off.includes(k);}
+/* Mistake correction: after a miss, fix your own answer straight away. Only the first try counts.
+   Not in test-outs and quick checks, which only measure. */
+const CHOICE=new Set(['pick','lchoose','gapC','resp']);
+function fixOn(){return !!S&&prefs(C()).fix&&S.type!=='test'&&S.type!=='check';}
+function fixing(){return !!(S&&S.fix&&!S.fixRes);}
+/* Word-level comparison of an answer with the expected one: wrong words struck, missing ones shown as gaps. */
+function diffHtml(given,correct,lang){
+  const k=w=>{const n=norm(w,lang);return lang==='cs'?stripDia(n):n;};
+  const g=String(given).trim().split(/\s+/).filter(Boolean),c=String(correct).trim().split(/\s+/).filter(w=>k(w));
+  const n=g.length,m=c.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(g[i])&&k(g[i])===k(c[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[];let i=0,j=0;
+  while(i<n&&j<m){if(k(g[i])&&k(g[i])===k(c[j])){out.push(esc(g[i]));i++;j++;}
+    else if(L[i+1][j+1]===L[i][j]){out.push(`<s class="dw">${esc(g[i])}</s>`);i++;j++;}
+    else if(L[i+1][j]>=L[i][j+1]){out.push(`<s class="dw">${esc(g[i])}</s>`);i++;}
+    else{out.push('<span class="dm">_</span>');j++;}}
+  while(i<n)out.push(`<s class="dw">${esc(g[i++])}</s>`);
+  while(j++<m)out.push('<span class="dm">_</span>');
+  return out.join(' ');}
 /* "Fade easy types": from the chosen level on, no matching, and tiles only for long sentences. */
 function faded(c,unitId){const f=prefs(c).fade;if(!f)return false;const u=c.units.find(x=>x.id===unitId);return !!u&&LEVELS.indexOf(u.level)>=LEVELS.indexOf(f);}
 function tilesOk(c,it){return typeOn(c,'tiles')&&(!faded(c,it.unit)||tileTokens(it.t).length>=7);}
@@ -1652,9 +1686,10 @@ function letterBar(c){return`<div class="letters" id="letterbar" aria-label="${c
 /* Meaning of a target-language option, shown under every option once answered: a known sentence's translation, or a word's gloss. */
 function optMeaning(c,o){const n=norm(o,c.code),it=Object.values(c.items).find(x=>norm(x.t,c.code)===n);if(it)return it.b;
   const g=c.gloss[o.toLowerCase().replace(/[.,!?]/g,'').trim()];return g?g[0]:'';}
-function optsHtml(opts,res,correct,lang){const c=C(),target=lang===c.code;return`<div class="opts">${opts.map((o,k)=>{const cls=res?(o===correct?'ok':o===res.picked?'bad':''):'';
-  const m=res&&target?optMeaning(c,o):'';
-  return`<button class="opt ${cls}" data-act="choose" data-k="${k}" lang="${lang}" ${res?'disabled':''}>${esc(o)}${m?`<span class="opt-m" lang="${c.base}">${esc(m)}</span>`:''}</button>`;}).join('')}</div>`;}
+function optsHtml(opts,res,correct,lang,hide){const c=C(),target=lang===c.code,out=S.fix?S.fix.ex:[];return`<div class="opts">${opts.map((o,k)=>{const gone=!res&&out.includes(o);
+  const cls=res?(o===correct&&!hide?'ok':o===res.picked?'bad':''):gone?'bad':'';
+  const m=(res||gone)&&target&&(!hide||o===res.picked||gone)?optMeaning(c,o):'';
+  return`<button class="opt ${cls}" data-act="choose" data-k="${k}" lang="${lang}" ${res||gone?'disabled':''}>${esc(o)}${m?`<span class="opt-m" lang="${c.base}">${esc(m)}</span>`:''}</button>`;}).join('')}</div>`;}
 function renderSession(){
   const c=C(),el=$('#session'),total=S.queue.length;
   const head=`<div class="s-head"><button class="iconbtn" data-act="end-session" aria-label="Close session">${ICON.close}</button>
@@ -1669,7 +1704,7 @@ function renderSession(){
      <p class="small muted">This is the scripted version: the staff always say the same thing. Once the AI model is connected, they will react to whatever you say.</p>
      <div class="s-foot"><button class="btn" data-act="scene-go" data-m="type">Type my answers</button><button class="btn primary" data-act="scene-go" data-m="pick">Pick my answers</button></div></div>`;return;}
   if(S.i>=total){renderSummary(head);return;}
-  const ex=S.queue[S.i],res=S.res;
+  const ex=S.queue[S.i];let res=S.res;
   if(ex.kind==='scene'){const u=S.scene.u,st=u.script[ex.k],last=!st.ans;
     const theyB=(t,tb,show,tr=show)=>`<div class="bubble they"><span class="label">Staff</span>${show?`<p lang="${c.code}"><b>${wordsHtml(t,c)}</b></p>`:'<p class="muted">…</p>'}${tr?`<p class="small muted">${esc(tb)}</p>`:''}<button class="iconbtn" data-act="say" data-text="${esc(t)}" aria-label="Listen">${ICON.speak.replace('<svg','<svg width="18" height="18"')}</button></div>`;
     const youB=a=>`<div class="bubble you ${a.ok?'':'miss'}"><span class="label">You</span><p lang="${c.code}"><b>${esc(a.given||'—')}</b></p>${a.ok?'':`<p class="small">Better: <b lang="${c.code}">${esc(a.show)}</b></p>`}</div>`;
@@ -1727,6 +1762,10 @@ function renderSession(){
      <div class="s-foot"><button class="btn primary" data-act="continue" id="contbtn">Got it</button></div></div>`;
     $('#contbtn').focus();speak(it.cue?it.cue.q:it.t,c);return;}
   const toBase=ex.kind==='t2b';
+  const fx=fixing();if(fx)res=null;else if(S.fixRes)res=S.fixRes;
+  const choice=CHOICE.has(ex.kind);
+  const hide=choice&&!!res&&!res.ok&&res.kind!=='dontknow'&&fixOn()&&!S.revealed&&!S.fixRes;
+  const target=ex.kind==='t2b'?c.base:c.code;S.awaitFix=hide;
   let body='';
   if(ex.kind==='tiles'){
     body=`<span class="label">Build the sentence in ${c.name}</span><p class="prompt">${esc(it.b)}</p>
@@ -1741,10 +1780,10 @@ function renderSession(){
      <label class="label" for="ans">Your answer in ${c.name}</label><textarea id="ans" class="answer-in" lang="${c.code}" autocapitalize="sentences" autocomplete="off" spellcheck="false" ${res?'disabled':''}>${esc(S.input)}</textarea>${res?'':letterBar(c)}`;
   }else if(ex.kind==='pick'){
     body=`<span class="label">What does it mean?</span><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><button class="iconbtn" data-act="say" data-text="${esc(it.t)}" aria-label="Listen">${ICON.speak}</button><p class="prompt">${wordsHtml(it.t,c)}</p></div>
-     ${optsHtml(S.opts,res,it.b,c.base)}`;
+     ${optsHtml(S.opts,res,it.b,c.base,hide)}`;
   }else if(ex.kind==='lchoose'){
     body=`<span class="label">Listen, then pick the meaning</span><div class="row"><button class="speak-big" data-act="play" aria-label="Play sentence">${ICON.speak}</button><button class="btn small" data-act="play-slow">Slower</button></div>
-     ${optsHtml(S.opts,res,it.b,c.base)}
+     ${optsHtml(S.opts,res,it.b,c.base,hide)}
      ${res?'':`<button class="btn small ghost" style="align-self:flex-start" data-act="skip-listen">I can't listen right now</button>`}`;
   }else if(ex.kind==='resp'||ex.kind==='respT'){const typed=ex.kind==='respT';
     body=`<span class="label">Respond${typed?` in ${c.name}`:''}</span><p class="small muted">Someone says this to you. Answer them.</p>
@@ -1752,33 +1791,44 @@ function renderSession(){
       ${S.showCue||res?'':`<button class="btn small ghost" data-act="show-cue">Show what they said</button>`}</div>
      ${S.showCue||res?`<div class="cue"><p style="font-size:1.15rem;font-weight:700">${wordsHtml(it.cue.q,c)}</p>${res?`<p class="small muted">${esc(it.cue.qb)}</p>`:''}</div>`:''}
      ${typed?`<label class="label" for="ans">Your answer in ${c.name}</label><textarea id="ans" class="answer-in" lang="${c.code}" autocapitalize="sentences" autocomplete="off" spellcheck="false" ${res?'disabled':''}>${esc(S.input)}</textarea>${res?'':letterBar(c)}`
-      :optsHtml(S.opts,res,it.t,c.code)}`;
+      :optsHtml(S.opts,res,it.t,c.code,hide)}`;
   }else if(ex.kind==='gapC'||ex.kind==='gapT'){const g=it.gap,typed=ex.kind==='gapT';
     const slot=typed?`<input id="ans" class="gapin" lang="${c.code}" aria-label="Missing word" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.input)}" ${res?'disabled':''}>`
       :`<span class="gapin">${esc(res?res.picked:' ')}</span>`;
     body=`<span class="label">Fill the gap</span><p class="prompt gapline" lang="${c.code}">${esc(g.pre)}${g.pre?' ':''}${slot}${/^[.,!?;:]/.test(g.post)?'':' '}${esc(g.post)}</p>
      <p class="small">Base form: <b lang="${c.code}">${esc(g.base)}</b> · ${esc(g.hint)}</p><p class="small muted">${esc(it.b)}</p>
-     ${typed?(res?'':letterBar(c)):optsHtml(S.opts,res,g.ans,c.code)}`;
+     ${typed?(res?'':letterBar(c)):optsHtml(S.opts,res,g.ans,c.code,hide)}`;
   }else{
     body=`<span class="label">Type what you hear</span><div class="row"><button class="speak-big" data-act="play" aria-label="Play sentence">${ICON.speak}</button><button class="btn small" data-act="play-slow">Slower</button></div>
      <label class="label" for="ans">What you heard, in ${c.name}</label><textarea id="ans" class="answer-in" lang="${c.code}" autocapitalize="sentences" autocomplete="off" spellcheck="false" ${res?'disabled':''}>${esc(S.input)}</textarea>${res?'':letterBar(c)}
      ${res?'':`<button class="btn small ghost" style="align-self:flex-start" data-act="skip-listen">I can't listen right now</button>`}`;
   }
-  const choice=ex.kind==='pick'||ex.kind==='lchoose'||ex.kind==='gapC'||ex.kind==='resp';
-  let foot;
+  const given=ex.kind==='tiles'?S.picked.map(k=>S.tiles[k]).join(' '):S.input;
+  let foot,hint='';
+  if(fx){const f=S.fix;
+    hint=choice?`<div class="fixhint"><span class="label">Correct it</span><p class="small">Pick again. The crossed-out option is not it.</p></div>`
+      :f.given?`<div class="fixhint"><span class="label">Correct it</span><p class="yours" lang="${target}">${diffHtml(f.given,f.show,target)}</p><p class="small muted">Red words don’t fit, a red line is a missing word. Fix your answer and check again.</p></div>`
+      :`<div class="fixhint"><span class="label">Now from memory</span><p class="small muted">The answer is hidden. ${ex.kind==='tiles'?'Build':'Type'} it the way you just saw it.</p></div>`;}
   if(!res){const empty=ex.kind==='tiles'?!S.picked.length:!S.input.trim();
-    foot=`<div class="s-foot"><button class="btn" data-act="dont-know">I don't know</button>${choice?'':`<button class="btn primary" data-act="check-answer" ${empty?'disabled':''} id="checkbtn">Check</button>`}</div>`;}
-  else{const cls=res.kind==='almost'?'almost':res.ok?'ok':'bad';
-    const title={ok:'Correct',typo:'Correct, with a typo',almost:'Almost',accent:'Check the accents',wrong:'Not quite',dontknow:'Here’s the answer'}[res.kind];
+    foot=`<div class="s-foot"><button class="btn" data-act="dont-know">${fx?'Show the answer':'I don\'t know'}</button>${choice?'':`<button class="btn primary" data-act="check-answer" ${empty?'disabled':''} id="checkbtn">Check</button>`}</div>`;}
+  else if(hide){
+    foot=`<div class="result bad"><h2>Not quite</h2><p class="small">Try again, or show the answer.</p></div>
+      <div class="s-foot"><button class="btn" data-act="reveal">Show the answer</button><button class="btn primary" data-act="fix" id="contbtn">Try again</button></div>`;}
+  else{const cls=res.kind==='almost'?'almost':res.ok?'ok':'bad',fixed=!!S.fixRes;
+    const title=fixed?(res.ok?'Fixed':res.kind==='dontknow'?'Here’s the answer':'Still not quite')
+      :{ok:'Correct',typo:'Correct, with a typo',almost:'Almost',accent:'Check the accents',wrong:'Not quite',dontknow:'Here’s the answer'}[res.kind];
+    const canFix=fixOn()&&!res.ok&&!choice;
     const showTarget=ex.kind!=='t2b';
-    foot=`<div class="result ${cls}"><h2>${title}</h2>${res.note?`<p class="small">${esc(res.note)}</p>`:''}
-      ${res.kind!=='ok'||!res.ok?`<p><span class="label">Correct answer</span><br><b style="font-size:1.1rem">${esc(res.show)}</b></p>`:''}
+    const yours=!res.ok&&!choice&&given.trim()?`<p><span class="label">Your answer</span><br><span lang="${target}" style="font-size:1.05rem">${diffHtml(given,res.show,target)}</span></p>`:'';
+    foot=`<div class="result ${cls}"><h2>${title}</h2>${res.note&&!fixed?`<p class="small">${esc(res.note)}</p>`:''}${fixed&&res.ok?`<p class="small">Only your first try counts. The sentence comes back later in this session.</p>`:''}
+      ${yours}${res.kind!=='ok'||!res.ok?`<p><span class="label">Correct answer</span><br><b style="font-size:1.1rem">${esc(res.show)}</b></p>`:''}
       ${it.cue&&(ex.kind==='resp'||ex.kind==='respT')?`<p class="small">They said: <b>${wordsHtml(it.cue.q,c)}</b> · ${esc(it.cue.qb)}</p>`:''}
       <p class="small">${showTarget?`${c.name}: <b>${wordsHtml(it.t,c)}</b> · `:''}${esc(it.b)}</p>
       <div class="row"><button class="btn small" data-act="say" data-text="${esc(it.t)}">${ICON.speak.replace('<svg','<svg width="16" height="16"')} Listen</button>
       <button class="btn small" disabled title="Phase 3: connects to your on-prem model">Why?</button><span class="small muted">“Why?” arrives with the AI model (phase 3).</span></div></div>
-      <div class="s-foot"><button class="btn primary" data-act="continue" id="contbtn">Continue</button></div>`;}
-  el.innerHTML=`<div class="s-in">${head}${body}${foot}</div>`;
+      <div class="s-foot">${canFix?`<button class="btn" data-act="continue">Continue</button><button class="btn primary" data-act="fix" id="contbtn">${res.kind==='dontknow'?(ex.kind==='tiles'?'Build it myself':'Type it myself'):fixed?'Correct it again':'Correct it'}</button>`
+        :`<button class="btn primary" data-act="continue" id="contbtn">Continue</button>`}</div>`;}
+  el.innerHTML=`<div class="s-in">${head}${body}${hint}${foot}</div>`;
   const ans=$('#ans'); if(ans&&!res){ans.focus();ans.setSelectionRange(ans.value.length,ans.value.length);} else $('#contbtn')?.focus();
 }
 function renderSummary(head){
@@ -1807,17 +1857,20 @@ function checkAnswer(){
   else if(ex.kind==='gapT') res=grade(S.input,[it.gap.ans],c.code,prefs(c).lenient);
   else if(ex.kind==='respT') res=grade(S.input,[it.t,...(it.cue.alts||[])],c.code,prefs(c).lenient);
   else res=grade(S.input,[it.t],c.code,prefs(c).lenient);
+  if(fixing()){S.fixRes=res;renderSession();return;}
   recordResult(res);
 }
 /* Choice exercises grade on tap. */
 function choose(k){const c=C(),ex=S.queue[S.i],it=c.items[ex.id],picked=S.opts[+k];
   if(ex.kind==='scene'){const st=S.scene.u.script[ex.k];return sceneResult({ok:picked===st.ans,kind:picked===st.ans?'ok':'wrong',show:st.ans,picked},picked);}
   const right=ex.kind==='gapC'?it.gap.ans:ex.kind==='resp'?it.t:it.b, ok=picked===right;
+  if(fixing()){S.fixRes={ok,kind:ok?'ok':'wrong',show:right,picked};renderSession();return;}
   recordResult({ok,kind:ok?'ok':'wrong',show:right,picked});}
 function dontKnow(){
   const c=C(),ex=S.queue[S.i],it=c.items[ex.id];
   if(ex.kind==='scene'){const st=S.scene.u.script[ex.k];return sceneResult({ok:false,kind:'dontknow',show:st.ans},'');}
   const show=ex.kind==='t2b'||ex.kind==='pick'||ex.kind==='lchoose'?it.b:ex.kind==='gapC'||ex.kind==='gapT'?it.gap.ans:it.t;
+  if(fixing()){S.fixRes={ok:false,kind:'dontknow',show};renderSession();return;}
   recordResult({ok:false,kind:'dontknow',show,
     note:S.type==='test'?'Counted as a miss.':'Counted as a miss, with no guessing needed. It comes back at the end of this session and soon in your reviews.'});
 }
@@ -1859,6 +1912,12 @@ const ACT={
  'end-session':()=>endSession(),'intro-go':()=>{S.phase='ask';prepExercise();renderSession();autoPlay();},
  pick:d=>{S.picked.push(+d.k);renderSession();},unpick:d=>{S.picked.splice(+d.p,1);renderSession();},
  'check-answer':()=>checkAnswer(),'dont-know':()=>dontKnow(),
+ fix:()=>{const last=S.fixRes||S.res,ex=S.queue[S.i],dk=last.kind==='dontknow';
+   const given=ex.kind==='tiles'?S.picked.map(k=>S.tiles[k]).join(' '):S.input;
+   S.fix={n:(S.fix?S.fix.n:0)+1,ex:[...(S.fix?S.fix.ex:[]),...(last.picked&&!last.ok?[last.picked]:[])],given:dk?'':given,show:last.show};
+   S.fixRes=null;if(dk){S.input='';S.picked=[];}renderSession();},
+ reveal:()=>{S.revealed=true;renderSession();},
+ 'fix-pref':()=>{const p=prefs(C());p.fix=!p.fix;save();render();},
  continue:()=>{S.i++;S.phase='ask';prepExercise();renderSession();autoPlay();},
  play:()=>playCurrent(false),'play-slow':()=>playCurrent(true),
  'skip-listen':()=>{const ex=S.queue[S.i];S.queue[S.i]={...ex,kind:ex.kind==='lchoose'?'pick':'b2t'};S.input='';prepExercise();renderSession();},
@@ -1887,7 +1946,8 @@ document.addEventListener('keydown',e=>{
     const ex=S.queue[S.i];if(e.target.closest&&e.target.closest('button'))return;
     if(ex&&ex.kind==='card'){e.preventDefault();if(!S.flip)ACT.flip();return;}
     if(S.phase==='scene-intro')return;
-    if(S.res||(ex&&ex.kind==='meet')||(ex&&ex.kind==='scene'&&!S.scene.u.script[ex.k].ans)||(ex&&ex.kind==='match'&&S.m.done.length===ex.words.length*2)){e.preventDefault();ACT.continue();} else if(S.phase==='ask'&&(S.input.trim()||S.picked.length)){e.preventDefault();checkAnswer();}}
+    if(S.awaitFix&&!fixing()){e.preventDefault();ACT.fix();}
+    else if((S.res&&!fixing())||(ex&&ex.kind==='meet')||(ex&&ex.kind==='scene'&&!S.scene.u.script[ex.k].ans)||(ex&&ex.kind==='match'&&S.m.done.length===ex.words.length*2)){e.preventDefault();ACT.continue();} else if(S.phase==='ask'&&(S.input.trim()||S.picked.length)){e.preventDefault();checkAnswer();}}
 });
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#letterbar'))e.preventDefault();});
 document.addEventListener('input',e=>{
